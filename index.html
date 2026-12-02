@@ -3,427 +3,1029 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NAS DESIGN & CONSTRUCTION | Premium Architecture & Construction</title>
-    <meta name="description" content="Modern architecture and construction firm in Chennai. Led by qualified professionals N. Abdul Hakeem and A. Roshan Sanofar.">
-    <link rel="icon" type="image/png" href="favicon.png?v=3">
-    
-    <!-- Fonts: Syne & Outfit -->
+    <title>NAS Design &amp; Construction | Architecture &amp; Civil Engineering Studio • Chennai</title>
+    <meta name="description" content="NAS Design &amp; Construction is a Chennai based architecture and civil engineering firm led by N. Abdul Hakeem (B.Tech Civil) and A. Roshan Sanofar (B.Arch). Residential villas, space planning, interiors, and turnkey construction in Nungambakkam.">
+    <meta name="theme-color" content="#002C62">
+
+    <!-- Favicons & App Manifest -->
+    <link rel="icon" type="image/png" href="favicon.png?v=4">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- OpenGraph & Social Metadata -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nasdesignconstruction.com/">
+    <meta property="og:title" content="NAS Design &amp; Construction | From Concepts to Concrete">
+    <meta property="og:description" content="Architecture, spatial planning, bespoke interiors, and turnkey civil execution in Nungambakkam, Chennai.">
+    <meta property="og:image" content="https://nasdesignconstruction.com/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="NAS Design &amp; Construction | Chennai">
+    <meta name="twitter:description" content="Architecture &amp; Civil Engineering Studio • No. 144, Valluvarkottam High Road, Nungambakkam, Chennai.">
+    <meta name="twitter:image" content="https://nasdesignconstruction.com/assets/og-image.png">
+
+    <!-- Architectural Typography: Plus Jakarta Sans + Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Syne:wght@700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN & 60/30/10 Design Tokens -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    colors: {
-                        brand: {
-                            cyan: '#00B8D9',
-                            dark: '#010816',
-                            gray: '#F8FAFC',
-                        }
-                    },
                     fontFamily: {
-                        'syne': ['Syne', 'sans-serif'],
-                        'outfit': ['Outfit', 'sans-serif'],
-                        'space': ['Space Grotesk', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
                     },
-                    animation: {
-                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
-                        'reveal': 'reveal 1s cubic-bezier(0.77, 0, 0.175, 1) forwards',
-                    },
-                    keyframes: {
-                        fadeInUp: {
-                            '0%': { opacity: '0', transform: 'translateY(20px)' },
-                            '100%': { opacity: '1', transform: 'translateY(0)' },
-                        },
-                        reveal: {
-                            '0%': { transform: 'scaleX(0)', transformOrigin: 'left' },
-                            '100%': { transform: 'scaleX(1)', transformOrigin: 'left' },
+                    colors: {
+                        nas: {
+                            white: '#FFFFFF',
+                            alabaster: '#FFFDF8',
+                            mist: '#F3F6FA',
+                            navy: '#002C62',
+                            midnight: '#07162E',
+                            ink: '#1E293B',
+                            slate: '#475569',
+                            amber: '#FDA502',
+                            'amber-hover': '#E08F00',
+                            'amber-text': '#B45309',
+                            coral: '#E05A47',
                         }
                     }
                 }
             }
-        }
+        };
     </script>
+
     <style>
-        .glass {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+        :root {
+            --nas-white: #FFFFFF;
+            --nas-alabaster: #FFFDF8;
+            --nas-mist: #F3F6FA;
+            --nas-navy: #002C62;
+            --nas-midnight: #07162E;
+            --nas-ink: #1E293B;
+            --nas-slate: #475569;
+            --nas-amber: #FDA502;
+            --nas-amber-hover: #E08F00;
+            --nas-amber-text: #B45309;
+            --nas-coral: #E05A47;
         }
-        .nav-link.active {
-            color: #00B8D9;
+
+        html {
+            scroll-padding-top: 84px;
+            overflow-x: clip;
         }
+
+        body {
+            background-color: var(--nas-alabaster);
+            color: var(--nas-ink);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: clip;
+        }
+
+        .hero-blueprint-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        .mist-blueprint-grid {
+            background-image:
+                linear-gradient(to right, rgba(0, 44, 98, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 44, 98, 0.045) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--nas-amber);
+            transition: width 0.25s ease;
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .arch-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                        border-color 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .arch-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--nas-amber);
+        }
+
         .reveal-on-scroll {
             opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.8s ease-out;
+            transform: translateY(20px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
         }
+
         .reveal-on-scroll.visible {
             opacity: 1;
             transform: translateY(0);
         }
-        .text-gradient {
-            background: linear-gradient(to right, #ffffff, #00B8D9);
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+            .reveal-on-scroll {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .arch-card:hover {
+                transform: none;
+            }
         }
     </style>
 </head>
-<body class="font-outfit bg-white text-brand-dark antialiased overflow-x-hidden">
+<body class="bg-nas-alabaster text-nas-ink antialiased selection:bg-nas-amber selection:text-nas-navy">
 
-    <!-- Header / Nav -->
-    <header id="header" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 px-6 md:px-12 bg-white shadow-md">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <!-- Branding: Centered on mobile, Left on desktop -->
-            <div class="flex items-center gap-3 mx-auto md:mx-0">
-                <img src="logo.jpg" alt="NAS Design Logo" class="h-14 md:h-16 w-auto object-contain">
-                <div>
-                    <h1 class="font-syne text-lg md:text-xl tracking-tight leading-none uppercase">NAS DESIGN & CONSTRUCTION</h1>
-                </div>
-            </div>
-            
-            <!-- Desktop Right Side (Hamburger + Call Button) -->
-            <div class="hidden md:flex items-center gap-6">
-                <a href="tel:+919952240055" class="bg-brand-dark text-white px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-brand-cyan transition-all transform hover:-translate-y-1">
-                    Call Now
+    <!-- Sticky Architectural Header -->
+    <header id="header" class="sticky top-0 left-0 w-full z-50 bg-white/95 backdrop-blur-md border-b border-nas-navy/10 py-3 transition-all duration-300 shadow-[0_1px_12px_rgba(7,22,46,0.04)]">
+        <div class="container mx-auto px-4 sm:px-6 flex justify-between items-center gap-3">
+            <!-- Brand Orbital Mark -->
+            <a href="#home" class="flex items-center gap-3 shrink-0 group" aria-label="NAS Design &amp; Construction Home">
+                <img src="assets/nas-logo-light.png" alt="NAS Design &amp; Construction Logo" class="h-11 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]">
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-display font-semibold text-sm text-nas-navy" aria-label="Primary Navigation">
+                <a href="#leadership" class="nav-link hover:text-nas-amber-text transition-colors whitespace-nowrap">Leadership</a>
+                <a href="#light-and-flow" class="nav-link hover:text-nas-amber-text transition-colors whitespace-nowrap">Light &amp; Flow</a>
+                <a href="#expertise" class="nav-link hover:text-nas-amber-text transition-colors whitespace-nowrap">Expertise</a>
+                <a href="#studio" class="nav-link hover:text-nas-amber-text transition-colors whitespace-nowrap">Studio</a>
+            </nav>
+
+            <!-- Right Actions: Phone Pill CTA + Mobile Drawer Trigger -->
+            <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                <a href="tel:+919952240055"
+                   class="inline-flex items-center gap-2 bg-nas-navy text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full font-mono text-xs sm:text-sm font-bold tracking-tight border-2 border-nas-navy hover:border-nas-amber hover:bg-nas-midnight hover:text-nas-amber transition-all shadow-sm whitespace-nowrap">
+                    <svg class="w-4 h-4 text-nas-amber shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                    </svg>
+                    <span>+91 99522 40055</span>
                 </a>
-                
-                <button class="text-brand-dark hover:text-brand-cyan transition-colors focus:outline-none" id="desktop-menu-btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg>
+
+                <button id="mobile-menu-btn"
+                        type="button"
+                        class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-nas-navy/15 bg-nas-mist text-nas-navy hover:border-nas-amber transition-colors"
+                        aria-label="Open Studio Menu"
+                        aria-expanded="false"
+                        aria-controls="side-menu">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M10 17h10"></path>
+                    </svg>
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Overlay Menu (Works for Desktop) -->
-    <div id="side-menu" class="fixed inset-0 z-[100] bg-brand-dark/95 backdrop-blur-xl translate-x-full transition-transform duration-500 ease-in-out p-12">
-        <button class="absolute top-8 right-8 text-white hover:text-brand-cyan transition-colors" id="close-menu-btn">
-            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-        <nav class="h-full flex flex-col justify-center gap-8 text-4xl md:text-6xl font-syne uppercase tracking-tighter text-white">
-            <a href="#home" class="menu-link hover:text-brand-cyan transition-colors">Home</a>
-            <a href="#about" class="menu-link hover:text-brand-cyan transition-colors">About</a>
-            <a href="#services" class="menu-link hover:text-brand-cyan transition-colors">Services</a>
-            <a href="#contact" class="menu-link hover:text-brand-cyan transition-colors">Contact</a>
+    <!-- Mobile Navigation Drawer (Midnight Canvas + High-Contrast Orbital Badge) -->
+    <div id="side-menu"
+         class="fixed inset-0 bg-nas-midnight z-[60] transform translate-x-full transition-transform duration-500 flex flex-col justify-between p-6 sm:p-10 text-white overflow-y-auto"
+         aria-hidden="true">
+        <div class="flex items-center justify-between border-b border-white/10 pb-5">
+            <img src="assets/nas-logo-dark-badge.png" alt="NAS Design &amp; Construction" class="h-14 w-auto rounded-lg shadow-lg">
+            <button id="close-menu-btn"
+                    type="button"
+                    class="w-11 h-11 rounded-full bg-white/10 border border-white/15 flex items-center justify-center hover:bg-nas-amber hover:text-nas-navy transition-colors"
+                    aria-label="Close Studio Menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="flex flex-col space-y-5 my-auto py-8 font-display text-3xl sm:text-4xl font-extrabold tracking-tight" aria-label="Mobile Navigation">
+            <a href="#home" class="menu-link hover:text-nas-amber transition-colors flex items-baseline gap-4">
+                <span class="font-mono text-xs text-nas-amber font-bold">00 //</span>
+                <span>Home</span>
+            </a>
+            <a href="#leadership" class="menu-link hover:text-nas-amber transition-colors flex items-baseline gap-4">
+                <span class="font-mono text-xs text-nas-amber font-bold">01 //</span>
+                <span>Leadership</span>
+            </a>
+            <a href="#light-and-flow" class="menu-link hover:text-nas-amber transition-colors flex items-baseline gap-4">
+                <span class="font-mono text-xs text-nas-amber font-bold">02 //</span>
+                <span>Light &amp; Flow</span>
+            </a>
+            <a href="#expertise" class="menu-link hover:text-nas-amber transition-colors flex items-baseline gap-4">
+                <span class="font-mono text-xs text-nas-amber font-bold">03 //</span>
+                <span>Expertise</span>
+            </a>
+            <a href="#studio" class="menu-link hover:text-nas-amber transition-colors flex items-baseline gap-4">
+                <span class="font-mono text-xs text-nas-amber font-bold">04 //</span>
+                <span>Studio</span>
+            </a>
         </nav>
+
+        <div class="pt-6 border-t border-white/15 flex flex-col gap-3">
+            <p class="font-mono text-xs uppercase tracking-widest text-nas-amber font-bold">Chennai Studio Desk</p>
+            <p class="text-sm text-slate-300">No. 144, Valluvarkottam High Road, Nungambakkam, Chennai 600034</p>
+            <div class="flex flex-wrap gap-3 pt-2">
+                <a href="tel:+919952240055" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 px-4 py-2 rounded-full font-mono text-xs font-bold text-white transition-colors">
+                    +91 99522 40055
+                </a>
+                <a href="https://wa.me/919952240055" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-nas-amber text-nas-navy px-4 py-2 rounded-full font-mono text-xs font-bold hover:bg-nas-amber-hover transition-colors">
+                    WhatsApp Studio
+                </a>
+            </div>
+        </div>
     </div>
 
-    <!-- Hero Section -->
-    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
-        <div class="absolute inset-0 z-0">
-            <img src="hero_villa.png" alt="Modern Architecture" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-brand-dark opacity-70"></div>
-        </div>
-        
-        <div class="relative z-10 text-center text-white px-6">
-            <h2 class="font-space text-6xl md:text-9xl lg:text-[140px] font-bold mb-8 uppercase tracking-tighter leading-[0.8] animate-fade-in-up">
-                From concepts <br> to <span class="text-gradient">concrete</span>
-            </h2>
-            <p class="max-w-4xl mx-auto text-lg md:text-2xl font-light mb-12 opacity-90 animate-fade-in-up tracking-wider" style="animation-delay: 0.2s">
-                Your vision, engineered into a <span class="font-bold border-b-2 border-brand-cyan">structural masterpiece</span>.
-            </p>
-            <div class="flex flex-col md:flex-row gap-4 justify-center animate-fade-in-up" style="animation-delay: 0.4s">
-                <a href="#contact" class="bg-brand-cyan text-white px-10 py-5 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-white hover:text-brand-cyan transition-all shadow-xl">
-                    Get a Free Consultation
-                </a>
-                <a href="#services" class="border border-white/30 backdrop-blur-md text-white px-10 py-5 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-white/10 transition-all">
-                    Our Expertise
-                </a>
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative min-h-[86vh] flex items-center justify-center overflow-hidden bg-nas-midnight">
+            <!-- Hero Villa Backdrop -->
+            <div class="absolute inset-0 z-0">
+                <img src="hero_villa.png" alt="Contemporary Chennai Villa designed and engineered by NAS Design &amp; Construction" class="w-full h-full object-cover object-center scale-[1.02]">
+                <!-- Deep Architectural Midnight/Navy Scrim (opacity 0.72 gradient) -->
+                <div class="absolute inset-0" style="background: linear-gradient(125deg, rgba(7, 22, 46, 0.84) 0%, rgba(0, 44, 98, 0.72) 52%, rgba(7, 22, 46, 0.72) 100%);"></div>
+                <div class="absolute inset-0 hero-blueprint-grid pointer-events-none"></div>
             </div>
-        </div>
-        
-        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce opacity-50">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13l5 5 5-5M7 6l5 5 5-5"/></svg>
-        </div>
-    </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-24 px-6 md:px-12 bg-white">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-2 gap-16 items-center">
-                <div class="reveal-on-scroll">
-                    <span class="text-brand-cyan font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Qualified Professionals</span>
-                    <h2 class="font-syne text-4xl md:text-6xl uppercase tracking-tighter mb-8 leading-tight">
-                        Led by Visionary <br><span class="text-brand-cyan underline decoration-2 underline-offset-8">Engineers</span>
-                    </h2>
-                    <p class="text-gray-600 leading-relaxed mb-8 text-lg">
-                        NAS DESIGN & CONSTRUCTION is a multi-disciplinary firm dedicated to creating spaces that inspire. Our leadership combines technical precision with artistic vision to deliver exceptional results.
+            <!-- Architectural Corner Reticles -->
+            <div class="hidden md:block absolute top-6 left-6 w-8 h-8 border-t-2 border-l-2 border-nas-amber/70 pointer-events-none z-10"></div>
+            <div class="hidden md:block absolute top-6 right-6 w-8 h-8 border-t-2 border-r-2 border-nas-amber/70 pointer-events-none z-10"></div>
+            <div class="hidden md:block absolute bottom-6 left-6 w-8 h-8 border-b-2 border-l-2 border-nas-amber/70 pointer-events-none z-10"></div>
+            <div class="hidden md:block absolute bottom-6 right-6 w-8 h-8 border-b-2 border-r-2 border-nas-amber/70 pointer-events-none z-10"></div>
+
+            <!-- Hero Foreground Content -->
+            <div class="container mx-auto px-4 sm:px-6 relative z-10 py-16 sm:py-24">
+                <div class="max-w-4xl mx-auto text-center">
+                    <!-- Orbital Studio Pill -->
+                    <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-nas-midnight/80 border border-nas-amber/40 backdrop-blur-md mb-8 shadow-lg">
+                        <span class="w-6 h-6 rounded-full bg-white flex items-center justify-center p-0.5 shrink-0">
+                            <img src="assets/nas-logo-mark.png" alt="" class="w-full h-full object-contain">
+                        </span>
+                        <span class="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.18em] text-nas-amber">
+                            00 // Chennai Architecture &amp; Civil Studio
+                        </span>
+                    </div>
+
+                    <!-- Primary Hero Display Title -->
+                    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold uppercase tracking-[-0.03em] text-white leading-[1.03] mb-6">
+                        From Concepts To <span class="text-nas-amber">Concrete</span>
+                    </h1>
+
+                    <p class="font-sans text-base sm:text-xl text-slate-200 max-w-2xl mx-auto leading-[1.6] mb-10 font-normal">
+                        Your vision, engineered into a structural masterpiece. Bespoke residential architecture, climate-responsive planning, and turnkey civil execution across Chennai.
                     </p>
-                    
-                    <div class="grid grid-cols-2 gap-8">
-                        <div>
-                            <h4 class="font-bold text-xl mb-1">N. Abdul Hakeem</h4>
-                            <p class="text-brand-cyan text-sm uppercase tracking-widest font-bold">B.Tech Civil</p>
-                            <p class="text-gray-500 text-sm mt-2">Director & Civil Engineer</p>
-                        </div>
-                        <div>
-                            <h4 class="font-bold text-xl mb-1">A. Roshan Sanofar</h4>
-                            <p class="text-brand-cyan text-sm uppercase tracking-widest font-bold">B.Arch</p>
-                            <p class="text-gray-500 text-sm mt-2">Principal Architect</p>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="relative grid grid-cols-2 gap-4 reveal-on-scroll" style="animation-delay: 0.2s">
-                    <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl transform hover:scale-105 transition-transform duration-500">
-                        <img src="hakeem.png" alt="N. Abdul Hakeem" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all">
-                    </div>
-                    <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl mt-12 transform hover:scale-105 transition-transform duration-500">
-                        <img src="sano.png" alt="A. Roshan Sanofar" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-24 px-6 md:px-12 bg-brand-gray">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-16 reveal-on-scroll">
-                <span class="text-brand-cyan font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Our Expertise</span>
-                <h2 class="font-syne text-4xl md:text-6xl uppercase tracking-tighter mb-4">Comprehensive Solutions</h2>
-                <div class="w-20 h-1 bg-brand-cyan mx-auto"></div>
-            </div>
-            
-            <div class="grid md:grid-cols-3 gap-8">
-                <!-- Service 1 -->
-                <div class="group bg-white p-8 rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 reveal-on-scroll">
-                    <div class="w-16 h-16 bg-brand-cyan/10 rounded-2xl flex items-center justify-center text-brand-cyan mb-8 group-hover:bg-brand-cyan group-hover:text-white transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-                    </div>
-                    <h3 class="font-syne text-2xl uppercase mb-4">Architectural Design</h3>
-                    <p class="text-gray-500 leading-relaxed">Conceptualizing and designing structural masterpieces that blend functionality with aesthetics.</p>
-                </div>
-                
-                <!-- Service 2 -->
-                <div class="group bg-white p-8 rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 reveal-on-scroll" style="animation-delay: 0.1s">
-                    <div class="w-16 h-16 bg-brand-cyan/10 rounded-2xl flex items-center justify-center text-brand-cyan mb-8 group-hover:bg-brand-cyan group-hover:text-white transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v19M3 12h19M19.5 3h-15a1.5 1.5 0 0 0-1.5 1.5v15a1.5 1.5 0 0 0 1.5 1.5h15a1.5 1.5 0 0 0 1.5-1.5v-15a1.5 1.5 0 0 0-1.5-1.5z"/></svg>
-                    </div>
-                    <h3 class="font-syne text-2xl uppercase mb-4">Space Planning</h3>
-                    <p class="text-gray-500 leading-relaxed">Optimizing every square inch to ensure a harmonious flow and maximal utility for your lifestyle.</p>
-                </div>
-                
-                <!-- Service 3 -->
-                <div class="group bg-white p-8 rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 reveal-on-scroll" style="animation-delay: 0.2s">
-                    <div class="w-16 h-16 bg-brand-cyan/10 rounded-2xl flex items-center justify-center text-brand-cyan mb-8 group-hover:bg-brand-cyan group-hover:text-white transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v12M18 3v12M3 15h18M3 21h18"/></svg>
-                    </div>
-                    <h3 class="font-syne text-2xl uppercase mb-4">Interior Design</h3>
-                    <p class="text-gray-500 leading-relaxed">Curating textures, colors, and lighting to create soulful interiors that reflect your personality.</p>
-                </div>
-                
-                <!-- Service 4 -->
-                <div class="group bg-white p-8 rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 reveal-on-scroll" style="animation-delay: 0.3s">
-                    <div class="w-16 h-16 bg-brand-cyan/10 rounded-2xl flex items-center justify-center text-brand-cyan mb-8 group-hover:bg-brand-cyan group-hover:text-white transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>
-                    </div>
-                    <h3 class="font-syne text-2xl uppercase mb-4">Modular Kitchen</h3>
-                    <p class="text-gray-500 leading-relaxed">High-performance, stylish kitchens engineered for efficiency and durability.</p>
-                </div>
-                
-                <!-- Service 5 -->
-                <div class="group bg-white p-8 rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 reveal-on-scroll" style="animation-delay: 0.4s">
-                    <div class="w-16 h-16 bg-brand-cyan/10 rounded-2xl flex items-center justify-center text-brand-cyan mb-8 group-hover:bg-brand-cyan group-hover:text-white transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></svg>
-                    </div>
-                    <h3 class="font-syne text-2xl uppercase mb-4">Complete Civil Project</h3>
-                    <p class="text-gray-500 leading-relaxed">End-to-end execution of construction projects with rigorous quality control and timelines.</p>
-                </div>
-                
-                <!-- Service 6 -->
-                <div class="group bg-white p-8 rounded-3xl shadow-sm hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 reveal-on-scroll" style="animation-delay: 0.5s">
-                    <div class="w-16 h-16 bg-brand-cyan/10 rounded-2xl flex items-center justify-center text-brand-cyan mb-8 group-hover:bg-brand-cyan group-hover:text-white transition-all">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 7 14 0 7 7M21 7v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7M21 7l-7 7-7-7"/></svg>
-                    </div>
-                    <h3 class="font-syne text-2xl uppercase mb-4">Building Renovation</h3>
-                    <p class="text-gray-500 leading-relaxed">Breathe new life into existing structures with modern upgrades and structural enhancements.</p>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <!-- Primary & Secondary Hero CTAs -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                        <a href="#studio"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-nas-amber hover:bg-nas-amber-hover text-nas-navy px-8 py-4 rounded-xl font-display text-sm sm:text-base font-extrabold uppercase tracking-wider shadow-[0_12px_28px_rgba(253,165,2,0.3)] transition-all transform hover:-translate-y-0.5">
+                            <span>Book Studio Review</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                            </svg>
+                        </a>
 
-    <!-- Contact Section -->
-    <section id="contact" class="py-24 px-6 md:px-12 bg-white overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-2 gap-16">
-                <div class="reveal-on-scroll">
-                    <span class="text-brand-cyan font-bold tracking-[0.3em] uppercase text-xs mb-4 block">Get In Touch</span>
-                    <h2 class="font-syne text-4xl md:text-6xl uppercase tracking-tighter mb-8 leading-tight">Let's Build Your <span class="text-brand-cyan">Future</span></h2>
-                    
-                    <div class="space-y-8">
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-brand-gray rounded-full flex items-center justify-center text-brand-cyan flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                        <a href="#expertise"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/30 hover:border-nas-amber px-8 py-4 rounded-xl font-display text-sm sm:text-base font-bold uppercase tracking-wider backdrop-blur-md transition-all">
+                            <span>Our Expertise</span>
+                        </a>
+                    </div>
+
+                    <!-- Technical Coordinate Proof Strip -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto pt-8 border-t border-white/15 text-left">
+                        <div class="bg-nas-midnight/65 border border-white/10 rounded-xl px-4 py-3 backdrop-blur-sm">
+                            <div class="font-mono text-[11px] font-bold text-nas-amber uppercase tracking-wider">Dual Leadership</div>
+                            <div class="font-sans text-sm text-white font-medium mt-0.5">B.Arch &amp; B.Tech Civil Under One Roof</div>
+                        </div>
+                        <div class="bg-nas-midnight/65 border border-white/10 rounded-xl px-4 py-3 backdrop-blur-sm">
+                            <div class="font-mono text-[11px] font-bold text-nas-amber uppercase tracking-wider">Thermal &amp; Flow Audit</div>
+                            <div class="font-sans text-sm text-white font-medium mt-0.5">Engineered for Chennai Coastal Heat</div>
+                        </div>
+                        <div class="bg-nas-midnight/65 border border-white/10 rounded-xl px-4 py-3 backdrop-blur-sm">
+                            <div class="font-mono text-[11px] font-bold text-nas-amber uppercase tracking-wider">Studio Coordinate</div>
+                            <div class="font-sans text-sm text-white font-medium mt-0.5">Nungambakkam • Chennai 600034</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 01: Leadership & Discipline -->
+        <section id="leadership" class="py-20 sm:py-24 bg-nas-alabaster">
+            <span id="about" class="sr-only">Leadership and About NAS</span>
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-on-scroll">
+                    <div class="max-w-2xl">
+                        <p class="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-nas-amber-text mb-3">
+                            01 // Qualified Leadership
+                        </p>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em] text-nas-navy leading-tight">
+                            Led by Visionary Engineers &amp; Architects
+                        </h2>
+                        <p class="font-sans text-base sm:text-lg text-nas-slate mt-4 leading-[1.6]">
+                            NAS Design &amp; Construction is a multi-disciplinary firm where structural engineering precision and architectural warmth evolve together from the very first sketch.
+                        </p>
+                    </div>
+
+                    <!-- Framed Studio Seal Badge -->
+                    <div class="inline-flex items-center gap-4 bg-white border border-nas-navy/15 rounded-2xl px-4 py-3 shadow-sm shrink-0 self-start md:self-auto">
+                        <img src="assets/nas-logo-light.png" alt="NAS Architectural Mark" class="h-12 w-auto object-contain">
+                        <div class="border-l border-nas-navy/15 pl-4">
+                            <div class="font-mono text-[11px] font-bold uppercase tracking-wider text-nas-amber-text">Design + Build</div>
+                            <div class="font-display text-sm font-bold text-nas-navy">Chennai Practice</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Leadership Profile Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+                    <!-- Director 1 -->
+                    <article class="arch-card group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl reveal-on-scroll">
+                        <div class="relative aspect-[4/3] sm:aspect-[16/11] bg-nas-mist overflow-hidden border-b border-slate-200">
+                            <img src="hakeem.png" alt="N. Abdul Hakeem, Director &amp; Civil Engineer" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-nas-midnight/85 via-nas-midnight/20 to-transparent"></div>
+                            <div class="absolute top-4 left-4">
+                                <span class="inline-flex items-center bg-nas-navy text-white border border-nas-amber/60 px-3 py-1 rounded-full font-mono text-xs font-bold tracking-wide shadow">
+                                    B.TECH CIVIL
+                                </span>
                             </div>
-                            <div class="min-w-0">
-                                <p class="text-xs uppercase tracking-widest text-gray-400 font-bold mb-1">Phone</p>
-                                <a href="tel:+919952240055" class="text-lg md:text-xl font-medium hover:text-brand-cyan transition-colors">+91 99522 40055</a>
+                            <div class="absolute bottom-5 left-6 right-6 text-white">
+                                <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">N. Abdul Hakeem</h3>
+                                <p class="font-mono text-xs uppercase tracking-widest text-nas-amber font-bold mt-1">Director &amp; Civil Engineer</p>
                             </div>
                         </div>
-                        
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-brand-gray rounded-full flex items-center justify-center text-brand-cyan flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        <div class="p-6 sm:p-8 flex items-start justify-between gap-4">
+                            <p class="font-sans text-sm sm:text-base text-nas-slate leading-[1.6]">
+                                Oversees structural engineering, R.C.C. grid discipline, site quality control, waterproof detailing, and transparent milestone execution on every turnkey build.
+                            </p>
+                            <span class="font-mono text-xs font-bold text-nas-navy bg-nas-mist px-2.5 py-1 rounded-md shrink-0">STR // 01</span>
+                        </div>
+                    </article>
+
+                    <!-- Director 2 -->
+                    <article class="arch-card group bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-xl reveal-on-scroll">
+                        <div class="relative aspect-[4/3] sm:aspect-[16/11] bg-nas-mist overflow-hidden border-b border-slate-200">
+                            <img src="sano.png" alt="A. Roshan Sanofar, Principal Architect" class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-nas-midnight/85 via-nas-midnight/20 to-transparent"></div>
+                            <div class="absolute top-4 left-4">
+                                <span class="inline-flex items-center bg-nas-navy text-white border border-nas-amber/60 px-3 py-1 rounded-full font-mono text-xs font-bold tracking-wide shadow">
+                                    B.ARCH
+                                </span>
                             </div>
-                            <div class="min-w-0">
-                                <p class="text-xs uppercase tracking-widest text-gray-400 font-bold mb-1">Email</p>
-                                <div class="flex flex-col gap-1">
-                                    <a href="mailto:info@nasdesignconstruction.com" class="text-lg md:text-xl font-medium hover:text-brand-cyan transition-colors break-all">info@nasdesignconstruction.com</a>
-                                    <a href="mailto:nasdesignconstruction@gmail.com" class="text-lg md:text-xl font-medium hover:text-brand-cyan transition-colors break-all">nasdesignconstruction@gmail.com</a>
+                            <div class="absolute bottom-5 left-6 right-6 text-white">
+                                <h3 class="font-display text-2xl sm:text-3xl font-bold tracking-tight">A. Roshan Sanofar</h3>
+                                <p class="font-mono text-xs uppercase tracking-widest text-nas-amber font-bold mt-1">Principal Architect</p>
+                            </div>
+                        </div>
+                        <div class="p-6 sm:p-8 flex items-start justify-between gap-4">
+                            <p class="font-sans text-sm sm:text-base text-nas-slate leading-[1.6]">
+                                Leads spatial planning, passive tropical daylighting, cross-ventilation orientation, facade proportion, and cohesive interior material curation.
+                            </p>
+                            <span class="font-mono text-xs font-bold text-nas-navy bg-nas-mist px-2.5 py-1 rounded-md shrink-0">ARC // 02</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 02: Interactive Light & Flow Spatial Audit -->
+        <section id="light-and-flow" class="py-20 sm:py-24 bg-nas-mist mist-blueprint-grid border-y border-nas-navy/10">
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal-on-scroll">
+                    <div class="max-w-2xl">
+                        <p class="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-nas-amber-text mb-3">
+                            02 // Spatial Audit &amp; Building Physics
+                        </p>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em] text-nas-navy leading-tight">
+                            Light &amp; Flow Before Concrete Is Poured
+                        </h2>
+                        <p class="font-sans text-base sm:text-lg text-nas-slate mt-4 leading-[1.6]">
+                            A plot looks identical on paper until coastal heat, corridor dead zones, and misaligned structure eat into comfort. Compare standard residential layouts against an engineered NAS floor plan.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Spatial Audit Mode Toggle -->
+                    <div class="inline-flex flex-wrap sm:flex-nowrap items-center gap-1.5 bg-white p-1.5 rounded-xl border border-nas-navy/15 shadow-sm self-start lg:self-auto" role="tablist" aria-label="Spatial Audit Comparison">
+                        <button type="button"
+                                data-audit-mode="compare"
+                                class="audit-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-all bg-nas-navy text-white shadow-sm"
+                                aria-selected="true">
+                            Split Audit
+                        </button>
+                        <button type="button"
+                                data-audit-mode="before"
+                                class="audit-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-all text-nas-coral hover:bg-nas-coral/10"
+                                aria-selected="false">
+                            Plot Mistakes
+                        </button>
+                        <button type="button"
+                                data-audit-mode="after"
+                                class="audit-tab px-4 py-2.5 rounded-lg font-mono text-xs font-bold uppercase tracking-wider transition-all text-nas-navy hover:bg-nas-mist"
+                                aria-selected="false">
+                            With NAS
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Spatial Comparison Grid -->
+                <div id="audit-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 reveal-on-scroll">
+                    <!-- BEFORE: Common Plot Mistakes Card (#E05A47 semantic alert) -->
+                    <div id="audit-before-card" class="arch-card bg-white rounded-2xl border-2 border-nas-coral/40 p-6 sm:p-8 shadow-sm transition-all duration-300">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nas-coral/12 text-nas-coral font-mono text-xs font-bold uppercase tracking-wider border border-nas-coral/30" style="background-color: rgba(224, 90, 71, 0.12);">
+                                <span class="w-2 h-2 rounded-full bg-nas-coral"></span>
+                                Common Plot Mistakes
+                            </span>
+                            <span class="font-mono text-xs font-bold text-nas-coral">THERMAL GAIN +4.2°C</span>
+                        </div>
+
+                        <!-- Architectural Schematic Diagram: Flawed Plan -->
+                        <div class="bg-nas-alabaster border border-nas-coral/25 rounded-xl p-4 mb-6">
+                            <svg viewBox="0 0 420 180" class="w-full h-auto" role="img" aria-label="Diagram illustrating trapped heat and dead corridors in unoptimized layouts">
+                                <rect x="14" y="14" width="392" height="152" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"></rect>
+                                <!-- Trapped West Heat Zone -->
+                                <rect x="16" y="16" width="110" height="148" fill="#E05A47" fill-opacity="0.18" stroke="#E05A47" stroke-dasharray="5 4" stroke-width="1.5"></rect>
+                                <text x="71" y="84" text-anchor="middle" fill="#E05A47" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">WEST HEAT</text>
+                                <text x="71" y="99" text-anchor="middle" fill="#E05A47" font-family="JetBrains Mono, monospace" font-size="9">NO SHADING</text>
+                                <!-- Dead Long Corridor -->
+                                <rect x="126" y="72" width="190" height="36" fill="#E05A47" fill-opacity="0.14" stroke="#E05A47" stroke-width="1.2"></rect>
+                                <text x="221" y="94" text-anchor="middle" fill="#E05A47" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">18% DEAD CORRIDOR</text>
+                                <!-- Blocked Airflow Arrow -->
+                                <path d="M 355 55 L 355 125" stroke="#E05A47" stroke-width="2" stroke-dasharray="4 3"></path>
+                                <path d="M 345 115 L 365 135 M 365 115 L 345 135" stroke="#E05A47" stroke-width="2"></path>
+                                <text x="355" y="44" text-anchor="middle" fill="#475569" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">AIRLOCK</text>
+                            </svg>
+                        </div>
+
+                        <ul class="space-y-3 text-sm sm:text-base text-nas-ink">
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-nas-coral font-bold text-xs" style="background-color: rgba(224, 90, 71, 0.14);">!</span>
+                                <span><strong>West Wall Heat Soak:</strong> Living areas exposed directly to harsh afternoon Chennai sun without buffer zones or deep slabs.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-nas-coral font-bold text-xs" style="background-color: rgba(224, 90, 71, 0.14);">!</span>
+                                <span><strong>Wasted Circulation Sq.Ft:</strong> Dark internal passages inflate construction budget while rooms stay cramped and unventilated.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 w-5 h-5 rounded-full flex items-center justify-center shrink-0 text-nas-coral font-bold text-xs" style="background-color: rgba(224, 90, 71, 0.14);">!</span>
+                                <span><strong>Ad-Hoc Structural Grid:</strong> Column offsets drop awkwardly inside living walls, forcing costly beam revisions on site.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- AFTER: With NAS Card (#002C62 + #FDA502) -->
+                    <div id="audit-after-card" class="arch-card bg-white rounded-2xl border-2 border-nas-navy/25 p-6 sm:p-8 shadow-md transition-all duration-300 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-nas-amber/10 rounded-bl-full pointer-events-none"></div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nas-navy text-white font-mono text-xs font-bold uppercase tracking-wider">
+                                <span class="w-2 h-2 rounded-full bg-nas-amber"></span>
+                                Engineered With NAS
+                            </span>
+                            <span class="font-mono text-xs font-bold text-nas-navy bg-nas-amber/20 px-2.5 py-1 rounded-md">92% USABLE PLINTH</span>
+                        </div>
+
+                        <!-- Architectural Schematic Diagram: Optimized NAS Plan -->
+                        <div class="bg-nas-mist border border-nas-navy/20 rounded-xl p-4 mb-6">
+                            <svg viewBox="0 0 420 180" class="w-full h-auto" role="img" aria-label="Diagram illustrating cross ventilation, buffer shading, and aligned structural bay grid">
+                                <rect x="14" y="14" width="392" height="152" fill="#FFFFFF" stroke="#002C62" stroke-width="2.5"></rect>
+                                <!-- Shaded Buffer Zone -->
+                                <rect x="16" y="16" width="84" height="148" fill="#002C62" fill-opacity="0.07" stroke="#002C62" stroke-width="1.2"></rect>
+                                <text x="58" y="84" text-anchor="middle" fill="#002C62" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">SERVICE</text>
+                                <text x="58" y="98" text-anchor="middle" fill="#B45309" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">BUFFER</text>
+                                <!-- Open Cross-Ventilated Courtyard Axis -->
+                                <rect x="148" y="44" width="128" height="92" fill="#FDA502" fill-opacity="0.16" stroke="#FDA502" stroke-width="1.8"></rect>
+                                <text x="212" y="85" text-anchor="middle" fill="#002C62" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">CROSS-FLOW</text>
+                                <text x="212" y="100" text-anchor="middle" fill="#B45309" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">DAYLIGHT AXIS</text>
+                                <!-- Airflow Vector Path -->
+                                <path d="M 110 90 L 368 90" stroke="#FDA502" stroke-width="2.5" stroke-dasharray="6 4"></path>
+                                <polygon points="374,90 362,84 362,96" fill="#FDA502"></polygon>
+                                <!-- Aligned Structural Grid Dots -->
+                                <circle cx="14" cy="14" r="4" fill="#002C62"></circle>
+                                <circle cx="210" cy="14" r="4" fill="#002C62"></circle>
+                                <circle cx="406" cy="14" r="4" fill="#002C62"></circle>
+                                <circle cx="14" cy="166" r="4" fill="#002C62"></circle>
+                                <circle cx="210" cy="166" r="4" fill="#002C62"></circle>
+                                <circle cx="406" cy="166" r="4" fill="#002C62"></circle>
+                            </svg>
+                        </div>
+
+                        <ul class="space-y-3 text-sm sm:text-base text-nas-ink">
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 w-5 h-5 rounded-full bg-nas-amber text-nas-navy flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+                                <span><strong>Thermal Buffer Zoning:</strong> Utilities, staircases, and wardrobes shield West facades so main suites stay naturally cool.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 w-5 h-5 rounded-full bg-nas-amber text-nas-navy flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+                                <span><strong>Cross-Ventilation &amp; Daylighting:</strong> Aligned fenestration channels prevailing coastal breeze and glare-free north light.</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="mt-1 w-5 h-5 rounded-full bg-nas-amber text-nas-navy flex items-center justify-center shrink-0 font-bold text-xs">✓</span>
+                                <span><strong>Synchronized R.C.C. Grid:</strong> Columns, beams, and MEP shafts lock cleanly into the architectural CAD grid before excavation.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 03: Architectural Showcase & Comprehensive Expertise -->
+        <section id="expertise" class="py-20 sm:py-24 bg-nas-alabaster">
+            <span id="services" class="sr-only">Our Services and Expertise</span>
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal-on-scroll">
+                    <div class="max-w-2xl">
+                        <p class="font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-nas-amber-text mb-3">
+                            03 // Comprehensive Solutions
+                        </p>
+                        <h2 class="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em] text-nas-navy leading-tight">
+                            Studio Expertise From Concept to Handover
+                        </h2>
+                    </div>
+                    <p class="font-sans text-sm sm:text-base text-nas-slate max-w-md leading-[1.6]">
+                        Every commission pairs architectural rigor with disciplined civil site supervision across residential builds, interiors, and structural upgrades.
+                    </p>
+                </div>
+
+                <!-- 3-Column Visual Project & Craft Showcase -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 reveal-on-scroll">
+                    <figure class="arch-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl">
+                        <div class="aspect-[16/10] overflow-hidden bg-nas-mist">
+                            <img src="service_arch.png" alt="Structural engineering and site inspection team reviewing blueprints" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <figcaption class="p-5 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="font-mono text-[11px] font-bold text-nas-amber-text uppercase tracking-wider">Phase 01 // Build Rigor</div>
+                                <div class="font-display font-bold text-nas-navy text-base mt-0.5">Structural &amp; Turnkey Execution</div>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-nas-amber shrink-0"></span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="arch-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl">
+                        <div class="aspect-[16/10] overflow-hidden bg-nas-mist">
+                            <img src="service_interior.png" alt="Double-height daylight residence living interior by NAS Design &amp; Construction" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <figcaption class="p-5 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="font-mono text-[11px] font-bold text-nas-amber-text uppercase tracking-wider">Phase 02 // Proportion</div>
+                                <div class="font-display font-bold text-nas-navy text-base mt-0.5">Architecture &amp; Bespoke Interiors</div>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-nas-amber shrink-0"></span>
+                        </figcaption>
+                    </figure>
+
+                    <figure class="arch-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl">
+                        <div class="aspect-[16/10] overflow-hidden bg-nas-mist">
+                            <img src="service_kitchen.png" alt="Modern functional modular island kitchen with warm lighting" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105">
+                        </div>
+                        <figcaption class="p-5 flex items-center justify-between gap-3">
+                            <div>
+                                <div class="font-mono text-[11px] font-bold text-nas-amber-text uppercase tracking-wider">Phase 03 // Utility</div>
+                                <div class="font-display font-bold text-nas-navy text-base mt-0.5">Modular Joinery &amp; Finishing</div>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-nas-amber shrink-0"></span>
+                        </figcaption>
+                    </figure>
+                </div>
+
+                <!-- 6 Core Service Spec Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 reveal-on-scroll">
+                    <!-- Service 01 -->
+                    <div class="arch-card bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-xs font-bold text-nas-amber-text uppercase tracking-wider">01 // ARCHITECTURE</span>
+                            <div class="w-11 h-11 rounded-xl bg-nas-mist text-nas-navy flex items-center justify-center border border-nas-navy/10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-nas-navy mb-2.5">Architectural Design</h3>
+                        <p class="font-sans text-sm sm:text-base text-nas-slate leading-[1.6]">
+                            Conceptualizing and detailing timeless residential and commercial structures balancing visual proportion with real-world buildability.
+                        </p>
+                    </div>
+
+                    <!-- Service 02 -->
+                    <div class="arch-card bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-xs font-bold text-nas-amber-text uppercase tracking-wider">02 // SPATIAL PLAN</span>
+                            <div class="w-11 h-11 rounded-xl bg-nas-mist text-nas-navy flex items-center justify-center border border-nas-navy/10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-nas-navy mb-2.5">Space Planning</h3>
+                        <p class="font-sans text-sm sm:text-base text-nas-slate leading-[1.6]">
+                            Optimizing every square foot across compact urban plots for smooth movement, natural daylighting, and maximum utility.
+                        </p>
+                    </div>
+
+                    <!-- Service 03 -->
+                    <div class="arch-card bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-xs font-bold text-nas-amber-text uppercase tracking-wider">03 // INTERIORS</span>
+                            <div class="w-11 h-11 rounded-xl bg-nas-mist text-nas-navy flex items-center justify-center border border-nas-navy/10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-nas-navy mb-2.5">Interior Design</h3>
+                        <p class="font-sans text-sm sm:text-base text-nas-slate leading-[1.6]">
+                            Curating warm natural materials, acoustic finishes, and layered lighting scenes tailored to calm, everyday living.
+                        </p>
+                    </div>
+
+                    <!-- Service 04 -->
+                    <div class="arch-card bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-xs font-bold text-nas-amber-text uppercase tracking-wider">04 // KITCHEN SYSTEM</span>
+                            <div class="w-11 h-11 rounded-xl bg-nas-mist text-nas-navy flex items-center justify-center border border-nas-navy/10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-nas-navy mb-2.5">Modular Kitchen</h3>
+                        <p class="font-sans text-sm sm:text-base text-nas-slate leading-[1.6]">
+                            High-durability wet and dry Indian kitchens engineered with ergonomic workflows, moisture-resistant hardware, and sleek profiles.
+                        </p>
+                    </div>
+
+                    <!-- Service 05 -->
+                    <div class="arch-card bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-xs font-bold text-nas-amber-text uppercase tracking-wider">05 // TURNKEY CIVIL</span>
+                            <div class="w-11 h-11 rounded-xl bg-nas-mist text-nas-navy flex items-center justify-center border border-nas-navy/10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-nas-navy mb-2.5">Complete Civil Project</h3>
+                        <p class="font-sans text-sm sm:text-base text-nas-slate leading-[1.6]">
+                            End-to-end civil construction with verified bar-bending schedules, curing discipline, bill transparency, and committed schedules.
+                        </p>
+                    </div>
+
+                    <!-- Service 06 -->
+                    <div class="arch-card bg-white p-7 sm:p-8 rounded-2xl border border-slate-200 shadow-sm hover:shadow-xl">
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-xs font-bold text-nas-amber-text uppercase tracking-wider">06 // RETROFIT</span>
+                            <div class="w-11 h-11 rounded-xl bg-nas-mist text-nas-navy flex items-center justify-center border border-nas-navy/10">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-nas-navy mb-2.5">Building Renovation</h3>
+                        <p class="font-sans text-sm sm:text-base text-nas-slate leading-[1.6]">
+                            Revitalizing existing residences with structural strengthening, spatial opening, waterproofing upgrades, and contemporary facades.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 04: Studio Consultation & Chennai Address -->
+        <section id="studio" class="py-20 sm:py-24 bg-nas-mist border-t border-nas-navy/10">
+            <span id="contact" class="sr-only">Contact and Studio Location</span>
+            <div class="container mx-auto px-4 sm:px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                    <!-- Studio Info Card (Midnight Canvas with Oxford Navy + Amber Highlights) -->
+                    <div class="lg:col-span-5 bg-nas-midnight text-white rounded-3xl p-8 sm:p-10 shadow-xl relative overflow-hidden reveal-on-scroll">
+                        <div class="hidden sm:block absolute top-4 right-4 w-7 h-7 border-t-2 border-r-2 border-nas-amber/70 pointer-events-none"></div>
+
+                        <p class="font-mono text-xs font-bold uppercase tracking-[0.2em] text-nas-amber mb-3">
+                            04 // Visit Our Chennai Studio
+                        </p>
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-[-0.02em] leading-tight mb-4">
+                            Let&apos;s Build Your Future With Precision
+                        </h2>
+                        <p class="font-sans text-sm sm:text-base text-slate-300 leading-[1.6] mb-8">
+                            Share your plot dimensions, location, or renovation brief to schedule a technical design review at our Nungambakkam studio.
+                        </p>
+
+                        <div class="space-y-6">
+                            <!-- Phone -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-nas-navy border border-white/15 flex items-center justify-center shrink-0 text-nas-amber">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400 font-bold">Direct Studio Line</p>
+                                    <a href="tel:+919952240055" class="font-display text-lg font-bold text-white hover:text-nas-amber transition-colors block mt-0.5">+91 99522 40055</a>
+                                </div>
+                            </div>
+
+                            <!-- Emails -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-nas-navy border border-white/15 flex items-center justify-center shrink-0 text-nas-amber">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400 font-bold">Email Desk</p>
+                                    <a href="mailto:info@nasdesignconstruction.com" class="font-sans text-sm sm:text-base font-medium text-white hover:text-nas-amber transition-colors block break-all mt-0.5">info@nasdesignconstruction.com</a>
+                                    <a href="mailto:nasdesignconstruction@gmail.com" class="font-sans text-sm font-normal text-slate-300 hover:text-nas-amber transition-colors block break-all">nasdesignconstruction@gmail.com</a>
+                                </div>
+                            </div>
+
+                            <!-- Nungambakkam Address -->
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-xl bg-nas-navy border border-white/15 flex items-center justify-center shrink-0 text-nas-amber">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-mono text-[11px] uppercase tracking-wider text-slate-400 font-bold">Chennai Studio Address</p>
+                                    <p class="font-sans text-sm sm:text-base text-slate-200 leading-[1.5] mt-0.5">
+                                        No. 144, Valluvarkottam High Road, Nungambakkam, Chennai 600034
+                                    </p>
                                 </div>
                             </div>
                         </div>
-                        
-                        <div class="flex items-start gap-4">
-                            <div class="w-12 h-12 bg-brand-gray rounded-full flex items-center justify-center text-brand-cyan flex-shrink-0">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            </div>
-                            <div class="min-w-0">
-                                <p class="text-xs uppercase tracking-widest text-gray-400 font-bold mb-1">Address</p>
-                                <p class="text-gray-600 leading-relaxed break-words">No. 144, 1st Floor, Valluvarkottam High Road, Nungambakkam, Chennai-600034</p>
-                            </div>
+
+                        <!-- Direct WhatsApp Consultation Action -->
+                        <div class="mt-8 pt-6 border-t border-white/15">
+                            <a href="https://wa.me/919952240055"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-3 bg-nas-amber hover:bg-nas-amber-hover text-nas-navy py-4 px-6 rounded-xl font-display text-sm font-extrabold uppercase tracking-wider transition-all shadow-lg">
+                                <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
+                                </svg>
+                                <span>Chat on WhatsApp</span>
+                            </a>
                         </div>
                     </div>
-                </div>
-                
-                <div class="bg-brand-gray rounded-3xl p-8 md:p-12 reveal-on-scroll" style="animation-delay: 0.2s">
-                    <form action="https://api.web3forms.com/submit" method="POST" id="contact-form" target="hidden-iframe" class="space-y-6">
-                        <input type="hidden" name="access_key" value="3bfa233b-a198-450b-9706-87156b0e7900">
-                        
-                        <div class="grid grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-xs uppercase tracking-widest font-bold text-gray-500 mb-2">Name</label>
-                                <input type="text" name="Name" class="w-full bg-white border-none rounded-xl py-4 px-6 focus:ring-2 focus:ring-brand-cyan transition-all" placeholder="John Doe" required>
-                            </div>
-                            <div>
-                                <label class="block text-xs uppercase tracking-widest font-bold text-gray-500 mb-2">Number</label>
-                                <input type="tel" name="Phone" class="w-full bg-white border-none rounded-xl py-4 px-6 focus:ring-2 focus:ring-brand-cyan transition-all" placeholder="+91" required>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs uppercase tracking-widest font-bold text-gray-500 mb-2">Email Address</label>
-                            <input type="email" name="Email" class="w-full bg-white border-none rounded-xl py-4 px-6 focus:ring-2 focus:ring-brand-cyan transition-all" placeholder="john@example.com" required>
-                        </div>
-                        <div>
-                            <label class="block text-xs uppercase tracking-widest font-bold text-gray-500 mb-2">Inquiry Type</label>
-                            <select name="Inquiry Type" class="w-full bg-white border-none rounded-xl py-4 px-6 focus:ring-2 focus:ring-brand-cyan transition-all appearance-none" required>
-                                <option>Architectural Design</option>
-                                <option>Interior Design</option>
-                                <option>Construction</option>
-                                <option>Other</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs uppercase tracking-widest font-bold text-gray-500 mb-2">Message</label>
-                            <textarea name="Message" rows="4" class="w-full bg-white border-none rounded-xl py-4 px-6 focus:ring-2 focus:ring-brand-cyan transition-all" placeholder="Tell us about your project..." required></textarea>
-                        </div>
-                        <button type="submit" class="w-full bg-brand-dark text-white py-5 rounded-xl font-bold uppercase tracking-widest hover:bg-brand-cyan transition-all shadow-lg transform hover:-translate-y-1">
-                            Submit Inquiry
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="bg-brand-dark text-white pt-12 pb-32 md:pb-12 px-6 md:px-12 border-t border-white/5">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-            <div class="text-center md:text-left">
-                <h2 class="font-syne text-2xl uppercase tracking-tight">NAS DESIGN <span class="text-brand-cyan">& Construction</span></h2>
-                <p class="text-gray-500 text-sm mt-2">© 2026 NAS Design & Construction. All Rights Reserved.</p>
-                <p class="text-[10px] text-gray-600 mt-4 uppercase tracking-[0.2em] font-medium">
-                    Made by <a href="https://a-generative-slice.github.io/A-generative-slice/" target="_blank" class="text-brand-cyan hover:text-white transition-colors duration-300">A Generative Slice</a>
-                </p>
+                    <!-- Inquiry Form Card (Web3Forms with Hidden Iframe) -->
+                    <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-lg reveal-on-scroll">
+                        <div class="flex items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-100">
+                            <div>
+                                <p class="font-mono text-xs font-bold uppercase tracking-wider text-nas-amber-text">Project Brief Form</p>
+                                <h3 class="font-display text-2xl font-bold text-nas-navy mt-1">Book Your Consultation</h3>
+                            </div>
+                            <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-nas-mist font-mono text-[11px] font-bold text-nas-navy">RESPONSE WITHIN 24H</span>
+                        </div>
+
+                        <iframe name="hidden-iframe" id="hidden-iframe" class="hidden" title="Form Submission Frame"></iframe>
+                        <form action="https://api.web3forms.com/submit" method="POST" id="contact-form" target="hidden-iframe" class="space-y-6">
+                            <input type="hidden" name="access_key" value="3bfa233b-a198-450b-9706-87156b0e7900">
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="input-name" class="block font-mono text-xs uppercase tracking-wider font-bold text-nas-navy mb-2">Name</label>
+                                    <input id="input-name" type="text" name="Name" class="w-full bg-nas-mist border border-slate-200 rounded-xl py-3.5 px-5 text-nas-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-nas-amber focus:border-nas-navy transition-all" placeholder="Your Full Name" required>
+                                </div>
+                                <div>
+                                    <label for="input-phone" class="block font-mono text-xs uppercase tracking-wider font-bold text-nas-navy mb-2">Phone Number</label>
+                                    <input id="input-phone" type="tel" name="Phone" class="w-full bg-nas-mist border border-slate-200 rounded-xl py-3.5 px-5 text-nas-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-nas-amber focus:border-nas-navy transition-all" placeholder="+91 98XXX XXXXX" required>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div>
+                                    <label for="input-email" class="block font-mono text-xs uppercase tracking-wider font-bold text-nas-navy mb-2">Email Address</label>
+                                    <input id="input-email" type="email" name="Email" class="w-full bg-nas-mist border border-slate-200 rounded-xl py-3.5 px-5 text-nas-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-nas-amber focus:border-nas-navy transition-all" placeholder="name@example.com" required>
+                                </div>
+                                <div>
+                                    <label for="input-type" class="block font-mono text-xs uppercase tracking-wider font-bold text-nas-navy mb-2">Inquiry Type</label>
+                                    <select id="input-type" name="Inquiry Type" class="w-full bg-nas-mist border border-slate-200 rounded-xl py-3.5 px-5 text-nas-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-nas-amber focus:border-nas-navy transition-all" required>
+                                        <option>Architectural Design</option>
+                                        <option>Interior Design</option>
+                                        <option>Construction</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="input-message" class="block font-mono text-xs uppercase tracking-wider font-bold text-nas-navy mb-2">Project Details</label>
+                                <textarea id="input-message" name="Message" rows="4" class="w-full bg-nas-mist border border-slate-200 rounded-xl py-3.5 px-5 text-nas-ink focus:outline-none focus:bg-white focus:ring-2 focus:ring-nas-amber focus:border-nas-navy transition-all" placeholder="Share plot size, location in Chennai, built-up requirements, or timeline..." required></textarea>
+                            </div>
+
+                            <button type="submit"
+                                    class="w-full bg-nas-navy hover:bg-nas-amber text-white hover:text-nas-navy py-4 px-8 rounded-xl font-display font-extrabold uppercase tracking-wider transition-all shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+                                Submit Inquiry
+                            </button>
+                        </form>
+                    </div>
+                </div>
             </div>
-            
-            <div class="flex items-center gap-6">
-                <!-- Social Placeholders -->
-                <a href="https://www.facebook.com/nasdesignconstruction" target="_blank" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:border-brand-cyan hover:text-brand-cyan transition-all">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-                </a>
-                <a href="https://www.instagram.com/nasdesignconstruction/" target="_blank" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:border-brand-cyan hover:text-brand-cyan transition-all">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-                </a>
-                <a href="https://www.youtube.com/@nasdesignconstruction4130" target="_blank" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:border-brand-cyan hover:text-brand-cyan transition-all">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
-                </a>
-                <a href="https://wa.me/919952240055" target="_blank" class="w-10 h-10 border border-white/10 rounded-full flex items-center justify-center hover:border-brand-cyan hover:text-brand-cyan transition-all">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.45 3.45L3 21z"/></svg>
-                </a>
+        </section>
+    </main>
+
+    <!-- Footer (Midnight Canvas with Framed Orbital Brand Badge) -->
+    <footer class="bg-nas-midnight text-white pt-14 pb-24 sm:pt-16 md:pb-16 border-t border-white/10">
+        <div class="container mx-auto px-4 sm:px-6">
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 pb-10 border-b border-white/10">
+                <!-- Framed High-Contrast Brand Lockup -->
+                <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                    <img src="assets/nas-logo-dark-badge.png" alt="NAS Design &amp; Construction Badge" class="h-16 sm:h-20 w-auto rounded-xl shadow-lg self-start">
+                    <div>
+                        <div class="font-display text-lg font-bold tracking-tight text-white">NAS DESIGN &amp; CONSTRUCTION</div>
+                        <p class="font-sans text-xs sm:text-sm text-slate-300 mt-1 max-w-sm">
+                            No. 144, Valluvarkottam High Road, Nungambakkam, Chennai 600034
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Social & Direct Channels -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="https://www.facebook.com/nasdesignconstruction" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-nas-amber hover:text-nas-navy hover:border-nas-amber transition-all" aria-label="Facebook">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/nasdesignconstruction/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-nas-amber hover:text-nas-navy hover:border-nas-amber transition-all" aria-label="Instagram">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@nasdesignconstruction4130" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-nas-amber hover:text-nas-navy hover:border-nas-amber transition-all" aria-label="YouTube">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.615 3.184c-3.604-.246-11.631-.245-15.23 0-3.897.266-4.356 2.62-4.385 8.816.029 6.185.484 8.549 4.385 8.816 3.6.245 11.626.246 15.23 0 3.897-.266 4.356-2.62 4.385-8.816-.029-6.185-.484-8.549-4.385-8.816zm-10.615 12.816v-8l8 3.993-8 4.007z"/></svg>
+                    </a>
+                    <a href="https://wa.me/919952240055" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-nas-amber hover:text-nas-navy hover:border-nas-amber transition-all" aria-label="WhatsApp">
+                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+                <p>&copy; 2026 NAS Design &amp; Construction. All Rights Reserved.</p>
+                <p>
+                    Made by
+                    <a href="https://a-generative-slice.github.io/A-generative-slice/" target="_blank" rel="noopener noreferrer" class="text-nas-amber hover:underline font-medium">
+                        A Generative Slice
+                    </a>
+                </p>
             </div>
         </div>
     </footer>
 
-    <!-- Mobile Nav Bar (Sticky Bottom) -->
-    <div class="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] glass rounded-2xl z-50 p-2 shadow-2xl flex items-center justify-around">
-        <a href="#home" class="flex flex-col items-center p-2 text-brand-dark/50 hover:text-brand-cyan">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-            <span class="text-[10px] uppercase font-bold mt-1">Home</span>
-        </a>
-        <a href="#about" class="flex flex-col items-center p-2 text-brand-dark/50 hover:text-brand-cyan">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            <span class="text-[10px] uppercase font-bold mt-1">About</span>
-        </a>
-        <a href="#services" class="flex flex-col items-center p-2 text-brand-dark/50 hover:text-brand-cyan">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20"/><rect width="20" height="20" x="2" y="2" rx="2"/></svg>
-            <span class="text-[10px] uppercase font-bold mt-1">Service</span>
-        </a>
-        <a href="#contact" class="flex flex-col items-center p-2 text-brand-dark/50 hover:text-brand-cyan">
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span class="text-[10px] uppercase font-bold mt-1">Contact</span>
-        </a>
+    <!-- Mobile Sticky Bottom Navigation -->
+    <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-nas-navy/15 py-2.5 px-4 shadow-[0_-4px_16px_rgba(7,22,46,0.08)]" aria-label="Mobile Quick Bar">
+        <div class="flex justify-around items-center text-[10px] font-mono font-bold uppercase tracking-wider text-nas-slate">
+            <a href="#home" class="flex flex-col items-center gap-1 hover:text-nas-navy transition-colors">
+                <svg class="w-4 h-4 text-nas-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                <span>Home</span>
+            </a>
+            <a href="#leadership" class="flex flex-col items-center gap-1 hover:text-nas-navy transition-colors">
+                <svg class="w-4 h-4 text-nas-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                <span>Leadership</span>
+            </a>
+            <a href="#expertise" class="flex flex-col items-center gap-1 hover:text-nas-navy transition-colors">
+                <svg class="w-4 h-4 text-nas-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                <span>Expertise</span>
+            </a>
+            <a href="#studio" class="flex flex-col items-center gap-1 hover:text-nas-navy transition-colors">
+                <svg class="w-4 h-4 text-nas-amber-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                <span>Studio</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Success Feedback Modal (Oxford Navy + Construction Amber) -->
+    <div id="success-modal" class="fixed inset-0 z-[70] flex items-center justify-center bg-nas-midnight/85 backdrop-blur-md hidden px-4" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
+        <div id="modal-content" class="bg-white rounded-3xl p-8 sm:p-10 max-w-md w-full text-center shadow-2xl border-2 border-nas-amber transform scale-95 opacity-0 transition-all duration-300">
+            <div class="w-16 h-16 bg-nas-navy text-nas-amber rounded-full flex items-center justify-center mx-auto mb-6 shadow-md">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+                </svg>
+            </div>
+            <p class="font-mono text-xs font-bold uppercase tracking-wider text-nas-amber-text mb-2">Studio Desk Confirmed</p>
+            <h3 id="success-modal-title" class="font-display text-2xl font-bold text-nas-navy mb-2">Inquiry Sent</h3>
+            <p class="font-sans text-sm sm:text-base text-nas-slate mb-8 leading-[1.6]">
+                Thank you. Our Nungambakkam team has received your project brief and will respond shortly.
+            </p>
+            <button type="button" onclick="closeModal()" class="w-full bg-nas-navy text-white hover:bg-nas-amber hover:text-nas-navy py-3.5 px-6 rounded-xl font-display font-bold uppercase tracking-wider transition-all">
+                Close
+            </button>
+        </div>
     </div>
 
-
-
     <script>
-        // Scroll Logic
-        window.addEventListener('scroll', () => {
+        // Scroll Reveal & Compact Sticky Header
+        const handleScroll = () => {
             const header = document.getElementById('header');
-            if (window.scrollY > 50) {
-                header.classList.remove('py-4');
-                header.classList.add('py-2');
-            } else {
-                header.classList.add('py-4');
-                header.classList.remove('py-2');
+            if (header) {
+                if (window.scrollY > 40) {
+                    header.classList.remove('py-3');
+                    header.classList.add('py-2', 'shadow-md');
+                } else {
+                    header.classList.add('py-3');
+                    header.classList.remove('py-2', 'shadow-md');
+                }
             }
-            
-            // Reveal on scroll
+
             const reveals = document.querySelectorAll('.reveal-on-scroll');
-            reveals.forEach(el => {
+            reveals.forEach((el) => {
                 const rect = el.getBoundingClientRect();
-                if (rect.top < window.innerHeight * 0.85) {
+                if (rect.top < window.innerHeight * 0.92) {
                     el.classList.add('visible');
                 }
             });
-        });
-        
-        // Trigger scroll once for initial view
-        window.dispatchEvent(new Event('scroll'));
-        
-        // Mobile/Desktop Menu Toggle logic
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        window.addEventListener('DOMContentLoaded', handleScroll);
+        handleScroll();
+
+        // Mobile Slide Drawer Toggle
         const sideMenu = document.getElementById('side-menu');
-        const desktopMenuBtn = document.getElementById('desktop-menu-btn');
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const closeMenuBtn = document.getElementById('close-menu-btn');
         const menuLinks = document.querySelectorAll('.menu-link');
 
-        const toggleMenu = () => {
-            sideMenu.classList.toggle('translate-x-full');
+        const toggleMenu = (forceClose = false) => {
+            if (!sideMenu) return;
+            const shouldClose = forceClose || !sideMenu.classList.contains('translate-x-full');
+            sideMenu.classList.toggle('translate-x-full', shouldClose);
+            sideMenu.setAttribute('aria-hidden', String(shouldClose));
+            if (mobileMenuBtn) {
+                mobileMenuBtn.setAttribute('aria-expanded', String(!shouldClose));
+            }
         };
 
-        if (desktopMenuBtn) desktopMenuBtn.addEventListener('click', toggleMenu);
-        closeMenuBtn.addEventListener('click', toggleMenu);
-        menuLinks.forEach(link => link.addEventListener('click', toggleMenu));
+        if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => toggleMenu(false));
+        if (closeMenuBtn) closeMenuBtn.addEventListener('click', () => toggleMenu(true));
+        menuLinks.forEach((link) => link.addEventListener('click', () => toggleMenu(true)));
 
-        // Web3Forms Submission via Iframe Trick (Bypasses CORS/AdBlocker constraints)
+        // Interactive Before / After Spatial Audit Switcher
+        const auditTabs = document.querySelectorAll('.audit-tab');
+        const auditGrid = document.getElementById('audit-grid');
+        const auditBeforeCard = document.getElementById('audit-before-card');
+        const auditAfterCard = document.getElementById('audit-after-card');
+
+        const setAuditMode = (mode) => {
+            if (!auditGrid || !auditBeforeCard || !auditAfterCard) return;
+
+            auditTabs.forEach((tab) => {
+                const isActive = tab.dataset.auditMode === mode;
+                tab.setAttribute('aria-selected', String(isActive));
+                tab.classList.remove('bg-nas-navy', 'bg-nas-coral', 'text-white', 'shadow-sm');
+                if (tab.dataset.auditMode === 'before') {
+                    tab.classList.add('text-nas-coral');
+                } else {
+                    tab.classList.add('text-nas-navy');
+                }
+
+                if (isActive) {
+                    tab.classList.remove('text-nas-navy', 'text-nas-coral');
+                    tab.classList.add(mode === 'before' ? 'bg-nas-coral' : 'bg-nas-navy', 'text-white', 'shadow-sm');
+                }
+            });
+
+            if (mode === 'compare') {
+                auditGrid.classList.remove('lg:grid-cols-1');
+                auditGrid.classList.add('lg:grid-cols-2');
+                auditBeforeCard.classList.remove('hidden', 'lg:max-w-3xl', 'lg:mx-auto', 'w-full');
+                auditAfterCard.classList.remove('hidden', 'lg:max-w-3xl', 'lg:mx-auto', 'w-full');
+            } else if (mode === 'before') {
+                auditGrid.classList.remove('lg:grid-cols-2');
+                auditGrid.classList.add('lg:grid-cols-1');
+                auditBeforeCard.classList.remove('hidden');
+                auditBeforeCard.classList.add('lg:max-w-3xl', 'lg:mx-auto', 'w-full');
+                auditAfterCard.classList.add('hidden');
+            } else {
+                auditGrid.classList.remove('lg:grid-cols-2');
+                auditGrid.classList.add('lg:grid-cols-1');
+                auditAfterCard.classList.remove('hidden');
+                auditAfterCard.classList.add('lg:max-w-3xl', 'lg:mx-auto', 'w-full');
+                auditBeforeCard.classList.add('hidden');
+            }
+        };
+
+        auditTabs.forEach((tab) => {
+            tab.addEventListener('click', () => setAuditMode(tab.dataset.auditMode || 'compare'));
+        });
+
+        // Web3Forms Submission via Hidden Iframe
         const form = document.getElementById('contact-form');
         const successModal = document.getElementById('success-modal');
         const modalContent = document.getElementById('modal-content');
@@ -431,58 +1033,43 @@
         let isSubmitted = false;
 
         if (form && iframe) {
-            form.addEventListener('submit', function() {
+            form.addEventListener('submit', () => {
                 isSubmitted = true;
                 const submitButton = form.querySelector('button[type="submit"]');
-                submitButton.textContent = 'Sending...';
-                submitButton.disabled = true;
+                if (submitButton) {
+                    submitButton.textContent = 'Sending...';
+                    submitButton.disabled = true;
+                }
             });
 
-            iframe.addEventListener('load', function() {
-                if (isSubmitted) {
-                    // Show success modal
+            iframe.addEventListener('load', () => {
+                if (isSubmitted && successModal && modalContent) {
                     successModal.classList.remove('hidden');
                     setTimeout(() => {
                         modalContent.classList.remove('scale-95', 'opacity-0');
                         modalContent.classList.add('scale-100', 'opacity-100');
                     }, 50);
-                    
-                    // Reset form and status
+
                     form.reset();
                     isSubmitted = false;
 
-                    // Reset button
                     const submitButton = form.querySelector('button[type="submit"]');
-                    submitButton.textContent = 'Submit Inquiry';
-                    submitButton.disabled = false;
+                    if (submitButton) {
+                        submitButton.textContent = 'Submit Inquiry';
+                        submitButton.disabled = false;
+                    }
                 }
             });
         }
 
-        window.closeModal = function() {
+        window.closeModal = function () {
+            if (!successModal || !modalContent) return;
             modalContent.classList.remove('scale-100', 'opacity-100');
             modalContent.classList.add('scale-95', 'opacity-0');
             setTimeout(() => {
                 successModal.classList.add('hidden');
-            }, 300);
+            }, 250);
         };
     </script>
-
-    <!-- Hidden Iframe for silent form submission -->
-    <iframe name="hidden-iframe" id="hidden-iframe" style="display: none;"></iframe>
-
-    <!-- Success Modal -->
-    <div id="success-modal" class="fixed inset-0 z-[110] hidden bg-brand-dark/80 backdrop-blur-sm flex items-center justify-center p-6 transition-all duration-300">
-        <div class="bg-white rounded-3xl p-8 max-w-md w-full text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-300" id="modal-content">
-            <div class="w-16 h-16 bg-brand-cyan/10 text-brand-cyan rounded-full flex items-center justify-center mx-auto mb-6">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
-            <h3 class="font-syne text-2xl uppercase mb-3 text-brand-dark">Inquiry Sent!</h3>
-            <p class="text-gray-500 mb-8">Thank you. We have received your message and will get back to you shortly.</p>
-            <button onclick="closeModal()" class="w-full bg-brand-dark text-white py-4 rounded-xl font-bold uppercase tracking-widest hover:bg-brand-cyan transition-all">
-                Close
-            </button>
-        </div>
-    </div>
 </body>
 </html>

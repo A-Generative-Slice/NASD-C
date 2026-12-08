@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-nas-white: #FFFFFF;
+  --color-nas-alabaster: #FFFDF8;
+  --color-nas-mist: #F3F6FA;
+  --color-nas-navy: #002C62;
+  --color-nas-midnight: #07162E;
+  --color-nas-ink: #1E293B;
+  --color-nas-slate: #475569;
+  --color-nas-amber: #FDA502;
+  --color-nas-amber-hover: #E08F00;
+  --color-nas-amber-text: #B45309;
+  --color-nas-coral: #E05A47;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 92px;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--color-nas-alabaster);
+    color: var(--color-nas-ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+}
+
+/* Architectural Drafting Grids */
+.blueprint-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to right, rgba(253, 165, 2, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(253, 165, 2, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px, 32px 32px, 160px 160px, 160px 160px;
+}
+
+.blueprint-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(0, 44, 98, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 44, 98, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Subtle Architectural Film Grain Overlay (compositor safe) */
+.nas-grain {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Infinite Credibility Marquee (respects reduced motion + pause control) */
+@keyframes nas-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-nas-marquee {
+    animation: nas-marquee 34s linear infinite;
+  }
+  .animate-nas-marquee-slow {
+    animation: nas-marquee 42s linear infinite;
+  }
+}
+
+.marquee-paused {
+  animation-play-state: paused !important;
+}
+
+/* Native Top-Layer Dialog Animation */
+dialog.nas-dialog {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: min(92vw, 52rem);
+  width: 100%;
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out, display 0.25s allow-discrete, overlay 0.25s allow-discrete;
+}
+
+dialog.nas-dialog[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  dialog.nas-dialog[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+dialog.nas-dialog::backdrop {
+  background: rgba(7, 22, 46, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+/* Hide scrollbars cleanly on horizontal swipe strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

@@ -1,0 +1,321 @@
+export const STUDIO = {
+  name: 'NAS Design & Construction',
+  shortName: 'NAS',
+  tagline: 'From Concepts to Concrete',
+  phoneDisplay: '+91 99522 40055',
+  phoneHref: 'tel:+919952240055',
+  whatsappHref:
+    'https://wa.me/919952240055?text=Hello%20NAS%20Design%20%26%20Construction%2C%20I%20would%20like%20to%20schedule%20a%20studio%20consultation%20for%20my%20Chennai%20project.',
+  primaryEmail: 'info@nasdesignconstruction.com',
+  secondaryEmail: 'nasdesignconstruction@gmail.com',
+  address: 'No. 144, 1st Floor, Valluvarkottam High Road, Nungambakkam, Chennai 600034',
+  mapsUrl:
+    'https://www.google.com/maps/search/?api=1&query=No.+144+Valluvarkottam+High+Road+Nungambakkam+Chennai+600034',
+  web3formsKey: '84bf8538-280b-4568-ad6d-583961ef915c',
+  socials: {
+    instagram: 'https://www.instagram.com/nasdesignconstruction/',
+    facebook: 'https://www.facebook.com/nasdesignconstruction',
+    youtube: 'https://www.youtube.com/@nasdesignconstruction4130',
+  },
+} as const;
+
+export const HERO_STAGES = [
+  {
+    index: '01',
+    kicker: '01 // CONCEPT & BUILDING PHYSICS',
+    headline: 'From Concepts',
+    serifWord: 'Engineered',
+    tail: 'for Chennai.',
+    sub: 'Every square foot begins with sun-path geometry, prevailing coastal breeze corridors, and a synchronized structural column grid.',
+    badge: 'CAD + SOLAR AUDIT',
+    metric: '13.06°N · 80.24°E',
+  },
+  {
+    index: '02',
+    kicker: '02 // RCC STRUCTURAL PRECISION',
+    headline: 'Disciplined',
+    serifWord: 'Concrete',
+    tail: 'Execution.',
+    sub: 'Architectural blueprints and R.C.C. bar-bending schedules built under one roof so site execution matches every drawing to the millimeter.',
+    badge: 'B.TECH CIVIL SUPERVISION',
+    metric: 'ZERO DRAWING-TO-SITE GAPS',
+  },
+  {
+    index: '03',
+    kicker: '03 // TURNKEY STUDIO HANDOVER',
+    headline: 'Concepts To',
+    serifWord: 'Concrete.',
+    tail: '',
+    sub: 'Bespoke Chennai residences, climate-smart space planning, and refined modular interiors delivered with transparent milestone billing.',
+    badge: 'B.ARCH + B.TECH STUDIO',
+    metric: 'NUNGAMBAKKAM · CHENNAI',
+  },
+] as const;
+
+export const TICKER_ITEMS = [
+  { label: 'DUAL LEADERSHIP', text: 'N. Abdul Hakeem (B.Tech Civil) & A. Roshan Sanofar (B.Arch)' },
+  { label: 'STUDIO DESK', text: 'No. 144, 1st Floor, Valluvarkottam High Road, Nungambakkam, Chennai' },
+  { label: 'CLIMATE DESIGN', text: 'Passive cross-ventilation & coastal thermal buffering for Chennai heat' },
+  { label: 'BUILD DISCIPLINE', text: 'Unified GFC architectural plans, RCC structural grids & concealed MEP maps' },
+  { label: 'TURNKEY DELIVERY', text: 'Villas, residential renovations, bespoke interiors & modular kitchens' },
+] as const;
+
+export const MANIFESTO_WORDS =
+  'Most Chennai homes do not feel cramped because the plot is small. They feel wrong when architectural planning and structural engineering are treated like two separate projects. At NAS Design & Construction, daylight angles, cross-ventilation corridors, and every R.C.C. column evolve together from day one.'
+    .split(' ');
+
+export const STUDIO_STATS = [
+  { value: 100, suffix: '%', label: 'Unified B.Arch + B.Tech Delivery', sub: 'One accountable studio from sketch to handover' },
+  { value: 92, suffix: '%', label: 'Usable Plinth Efficiency', sub: 'Eliminating dark dead corridors on urban plots' },
+  { value: 4.2, suffix: '°C', decimals: 1, label: 'Passive Heat Reduction', sub: 'West-wall shading & cool-roof detailing' },
+  { value: 0, suffix: '', label: 'Drawing-to-Site Rework', sub: 'MEP conduit & structural locks before plastering' },
+] as const;
+
+export interface DisciplineItem {
+  id: string;
+  num: string;
+  tag: string;
+  title: string;
+  short: string;
+  image: string;
+  deliverables: string[];
+  highlight: string;
+}
+
+export const DISCIPLINES: DisciplineItem[] = [
+  {
+    id: 'architecture',
+    num: '01',
+    tag: 'ARCHITECTURE',
+    title: 'Architectural Design',
+    short: 'Climate-responsive residential villas and urban homes designed for natural daylight and clean proportion.',
+    image: 'img/hero-villa.webp',
+    highlight: 'B.Arch led schematic to GFC execution drawings',
+    deliverables: [
+      'Site orientation, Vastu-aligned zoning & CMDA setback studies',
+      '3D architectural massing, facade shading & daylight modeling',
+      'Complete Good-for-Construction (GFC) working drawing sets',
+    ],
+  },
+  {
+    id: 'civil',
+    num: '02',
+    tag: 'TURNKEY CIVIL',
+    title: 'Structural & Civil Build',
+    short: 'End-to-end turnkey construction with verified bar-bending schedules, curing checks, and clear BOQ.',
+    image: 'img/rcc-structure.webp',
+    highlight: 'B.Tech Civil site supervision & milestone QC',
+    deliverables: [
+      'Aligned RCC column-beam structural grids with zero clashes',
+      'Line-item Bill of Quantities (Fe-550D steel, M25 concrete)',
+      'Sunken-slab waterproofing, curing audits & stage sign-offs',
+    ],
+  },
+  {
+    id: 'interiors',
+    num: '03',
+    tag: 'INTERIORS',
+    title: 'Bespoke Interiors',
+    short: 'Calm architectural interiors built with humidity-ready Chennai materials, layered lighting, and clean joinery.',
+    image: 'img/interior-daylight.webp',
+    highlight: 'Coastal-humidity safe BWP marine ply & WPC specs',
+    deliverables: [
+      'Perimeter cove lighting & linear magnetic track ceiling design',
+      'Custom wardrobes, wall paneling & acoustic natural finishes',
+      'Pre-putty electrical & plumbing point coordination',
+    ],
+  },
+  {
+    id: 'kitchen',
+    num: '04',
+    tag: 'MODULAR SYSTEMS',
+    title: 'Modular Kitchens',
+    short: 'Ergonomic Indian wet and dry kitchens engineered with heavy tandem steel runners and moisture shields.',
+    image: 'img/modular-kitchen.webp',
+    highlight: 'Zero-sag soft-close hardware & BWP carcass durability',
+    deliverables: [
+      'Work-triangle ergonomic zoning for heavy daily Indian cooking',
+      'BWP marine ply & WPC boards built for coastal Chennai dampness',
+      'Dedicated appliance load & concealed under-cabinet lighting',
+    ],
+  },
+  {
+    id: 'spatial',
+    num: '05',
+    tag: 'SPACE PLANNING',
+    title: 'Compact Plot Optimization',
+    short: 'Turning 10x10 bedrooms and 1200 sq.ft urban Chennai plots into open, breezy, clutter-free living spaces.',
+    image: 'img/interior-daylight.webp',
+    highlight: 'Up to +12 sq.ft freed per room via CAD layout audits',
+    deliverables: [
+      'Door-swing clash elimination & 24-inch minimum circulation checks',
+      'Cross-ventilation window placement for prevailing sea breeze',
+      'Multi-generational privacy & natural north-light courtyards',
+    ],
+  },
+  {
+    id: 'retrofit',
+    num: '06',
+    tag: 'RENOVATION',
+    title: 'Structural Renovation',
+    short: 'Revitalizing older Chennai homes starting with structural health, damp-proofing, and spatial opening.',
+    image: 'img/rcc-structure.webp',
+    highlight: 'Structure-first diagnostics before aesthetic finishes',
+    deliverables: [
+      'RCC slab & beam structural health inspection before wall removal',
+      'Terrace cool-roof heat barrier & bathroom dampness remediation',
+      'Complete electrical rewiring, fiber-mesh putty & facade refresh',
+    ],
+  },
+];
+
+export interface ProjectStudy {
+  id: string;
+  code: string;
+  category: 'Residential Villa' | 'Turnkey Civil' | 'Bespoke Interior' | 'Modular System';
+  title: string;
+  location: string;
+  area: string;
+  image: string;
+  summary: string;
+  engineering: string[];
+}
+
+export const PROJECTS: ProjectStudy[] = [
+  {
+    id: 'cantilever-villa',
+    code: 'PRJ // 01',
+    category: 'Residential Villa',
+    title: 'Cantilevered Dusk Residence',
+    location: 'Chennai Coastal Belt',
+    area: '3,400 sq.ft · G+1',
+    image: 'img/hero-villa.webp',
+    summary:
+      'Deep cantilevered RCC overhangs shield expansive glazing from afternoon glare while framing warm dusk reflections over a shaded water court.',
+    engineering: [
+      'Deep slab shading cutting direct West solar heat gain',
+      'Flush structural steel-and-concrete corner bays without dropped beams',
+      'Integrated linear amber architectural facade illumination',
+    ],
+  },
+  {
+    id: 'rcc-frame-execution',
+    code: 'PRJ // 02',
+    category: 'Turnkey Civil',
+    title: 'Precision Fair-Faced RCC Frame',
+    location: 'Anna Nagar & Nungambakkam',
+    area: '2,650 sq.ft · Turnkey',
+    image: 'img/rcc-structure.webp',
+    summary:
+      'Coordinated column-beam geometry cast with tight shuttering tolerances, clean starter bars, and zero off-grid structural projections inside rooms.',
+    engineering: [
+      '100% alignment between architectural room partitions and RCC grid',
+      'Verified Fe-550D bar-bending checks & multi-stage curing log',
+      'Pre-planned concealed MEP sleeves cast directly into slab layout',
+    ],
+  },
+  {
+    id: 'double-height-living',
+    code: 'PRJ // 03',
+    category: 'Bespoke Interior',
+    title: 'Double-Height Daylight Living Hall',
+    location: 'Adyar, Chennai',
+    area: '2,200 sq.ft · Interiors',
+    image: 'img/interior-daylight.webp',
+    summary:
+      'Stack-effect double-height glazing paired with travertine stone, fluted timber, and glare-free north illumination for effortless indoor-outdoor flow.',
+    engineering: [
+      'Cross-breeze window alignment reducing daytime AC dependency',
+      'Acoustic timber slat wall paired with low-VOC mineral finishes',
+      'Perimeter cove washes preserving full ceiling height',
+    ],
+  },
+  {
+    id: 'matte-island-kitchen',
+    code: 'PRJ // 04',
+    category: 'Modular System',
+    title: 'Monolithic Matte Island Kitchen',
+    location: 'T. Nagar & Velachery',
+    area: '240 sq.ft · Wet + Dry',
+    image: 'img/modular-kitchen.webp',
+    summary:
+      'Humidity-proof BWP marine ply cabinetry, heavy-load tandem steel drawers, linear magnetic track lights, and an oak breakfast island opening to greenery.',
+    engineering: [
+      'Zero standard MDF in wet zones to prevent Chennai coastal edge-peel',
+      'Pre-putty electrical conduit map for recessed linear & task lighting',
+      'Ergonomic 3-zone prep, cook, and wash clearance triangle',
+    ],
+  },
+];
+
+export const PROCESS_STEPS = [
+  {
+    step: '01',
+    phase: 'Feasibility & Climate Audit',
+    duration: 'Week 1',
+    desc: 'On-site plot measurement, sun-path & breeze analysis, CMDA setback verification, and functional lifestyle brief at our Nungambakkam studio.',
+    deliverable: 'Site Brief + Solar/Airflow Map',
+  },
+  {
+    step: '02',
+    phase: 'Spatial Zoning & 3D Massing',
+    duration: 'Weeks 2 to 3',
+    desc: 'Interactive floor plans eliminating dead corridors and door-swing clashes, paired with realistic 3D architectural massing and facade views.',
+    deliverable: 'Locked Floor Plans + 3D Views',
+  },
+  {
+    step: '03',
+    phase: 'Unified GFC & RCC Grid Lock',
+    duration: 'Weeks 4 to 5',
+    desc: 'Principal Architect and Civil Director coordinate every column, beam, electrical conduit, and plumbing shaft before ground-breaking.',
+    deliverable: 'GFC Architectural + Structural + MEP',
+  },
+  {
+    step: '04',
+    phase: 'Transparent Material & BOQ',
+    duration: 'Week 6',
+    desc: 'Line-by-line Bill of Quantities locking steel, cement, waterproofing chemicals, BWP ply, and hardware brands with zero hidden contractor markups.',
+    deliverable: 'Signed BOQ & Milestone Schedule',
+  },
+  {
+    step: '05',
+    phase: 'Turnkey Supervision & Handover',
+    duration: 'Execution',
+    desc: 'Dedicated civil site engineering, fiber-mesh crack control, waterproofing flood tests, modular installation, and zero-rework key handover.',
+    deliverable: 'Quality Audits + Handover Dossier',
+  },
+] as const;
+
+export const LEADERS = [
+  {
+    name: 'N. Abdul Hakeem',
+    credential: 'B.TECH CIVIL',
+    role: 'Director & Civil Engineer',
+    code: 'STR // 01',
+    image: 'img/director-hakeem.webp',
+    width: 1100,
+    height: 1467,
+    bio: 'Leads structural engineering, R.C.C. column-beam precision, waterproofing chemistry, bar-bending verification, and transparent milestone execution on every turnkey Chennai site.',
+    focus: ['RCC Structural Systems', 'BOQ & Cost Control', 'Turnkey Site QC'],
+  },
+  {
+    name: 'A. Roshan Sanofar',
+    credential: 'B.ARCH',
+    role: 'Principal Architect',
+    code: 'ARC // 02',
+    image: 'img/director-sanofar.webp',
+    width: 1100,
+    height: 1467,
+    bio: 'Directs architectural space planning, tropical daylighting, cross-ventilation orientation, timeless facade proportion, and coastal-durable interior material curation.',
+    focus: ['Spatial Architecture', 'Passive Cooling', 'Bespoke Interiors'],
+  },
+] as const;
+
+export const INQUIRY_INTERESTS = [
+  'New Villa / Home Build',
+  'Architectural Design',
+  'Turnkey Civil Construction',
+  'Bespoke Interiors',
+  'Modular Kitchen',
+  'Home Renovation',
+] as const;

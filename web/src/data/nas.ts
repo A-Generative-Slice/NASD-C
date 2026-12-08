@@ -88,8 +88,8 @@ export const DISCIPLINES: DisciplineItem[] = [
     num: '01',
     tag: 'ARCHITECTURE',
     title: 'Architectural Design',
-    short: 'Climate-responsive residential villas and urban homes designed for natural daylight and clean proportion.',
-    image: 'img/hero-villa.webp',
+    short: 'Climate-responsive residential villas and courtyard homes designed for natural daylight and clean proportion.',
+    image: 'img/svc-courtyard-villa.webp',
     highlight: 'B.Arch led schematic to GFC execution drawings',
     deliverables: [
       'Site orientation, Vastu-aligned zoning & CMDA setback studies',
@@ -116,8 +116,8 @@ export const DISCIPLINES: DisciplineItem[] = [
     num: '03',
     tag: 'INTERIORS',
     title: 'Bespoke Interiors',
-    short: 'Calm architectural interiors built with humidity-ready Chennai materials, layered lighting, and clean joinery.',
-    image: 'img/interior-daylight.webp',
+    short: 'Calm architectural interiors built with humidity-ready Chennai materials, fluted teak accents, and layered lighting.',
+    image: 'img/svc-living-evening.webp',
     highlight: 'Coastal-humidity safe BWP marine ply & WPC specs',
     deliverables: [
       'Perimeter cove lighting & linear magnetic track ceiling design',
@@ -145,7 +145,7 @@ export const DISCIPLINES: DisciplineItem[] = [
     tag: 'SPACE PLANNING',
     title: 'Compact Plot Optimization',
     short: 'Turning 10x10 bedrooms and 1200 sq.ft urban Chennai plots into open, breezy, clutter-free living spaces.',
-    image: 'img/interior-daylight.webp',
+    image: 'img/svc-compact-bedroom.webp',
     highlight: 'Up to +12 sq.ft freed per room via CAD layout audits',
     deliverables: [
       'Door-swing clash elimination & 24-inch minimum circulation checks',
@@ -158,8 +158,8 @@ export const DISCIPLINES: DisciplineItem[] = [
     num: '06',
     tag: 'RENOVATION',
     title: 'Structural Renovation',
-    short: 'Revitalizing older Chennai homes starting with structural health, damp-proofing, and spatial opening.',
-    image: 'img/rcc-structure.webp',
+    short: 'Revitalizing older Chennai homes starting with structural health, damp-proofing, and contemporary facade upgrades.',
+    image: 'img/svc-renovation-facade.webp',
     highlight: 'Structure-first diagnostics before aesthetic finishes',
     deliverables: [
       'RCC slab & beam structural health inspection before wall removal',
@@ -172,7 +172,7 @@ export const DISCIPLINES: DisciplineItem[] = [
 export interface ProjectStudy {
   id: string;
   code: string;
-  category: 'Residential Villa' | 'Turnkey Civil' | 'Bespoke Interior' | 'Modular System';
+  category: 'Residential Villa' | 'Cool-Roof & Civil' | 'Structural Atrium' | 'Bespoke Interior';
   title: string;
   location: string;
   area: string;
@@ -199,24 +199,40 @@ export const PROJECTS: ProjectStudy[] = [
     ],
   },
   {
-    id: 'rcc-frame-execution',
+    id: 'cool-roof-terrace',
     code: 'PRJ // 02',
-    category: 'Turnkey Civil',
-    title: 'Precision Fair-Faced RCC Frame',
-    location: 'Anna Nagar & Nungambakkam',
-    area: '2,650 sq.ft · Turnkey',
-    image: 'img/rcc-structure.webp',
+    category: 'Cool-Roof & Civil',
+    title: 'Coastal Cool-Roof Terrace Pavilion',
+    location: 'Thiruvanmiyur & ECR',
+    area: '1,850 sq.ft · Roof Deck',
+    image: 'img/prj-terrace-coolroof.webp',
     summary:
-      'Coordinated column-beam geometry cast with tight shuttering tolerances, clean starter bars, and zero off-grid structural projections inside rooms.',
+      'High-SRI solar-reflective terrace tiles, multi-layer elastomeric waterproofing, and a slatted timber pergola engineered to cut Chennai top-floor heat.',
     engineering: [
-      '100% alignment between architectural room partitions and RCC grid',
-      'Verified Fe-550D bar-bending checks & multi-stage curing log',
-      'Pre-planned concealed MEP sleeves cast directly into slab layout',
+      'Two-stage chemical waterproofing + screed slope tested for monsoon pooling',
+      'High-albedo cool-roof tiling lowering interior ceiling temperatures up to 4.2°C',
+      'Concealed perimeter storm-drain channels & warm architectural cove lighting',
+    ],
+  },
+  {
+    id: 'concrete-teak-atrium',
+    code: 'PRJ // 03',
+    category: 'Structural Atrium',
+    title: 'Sculptural Concrete & Teak Atrium',
+    location: 'Anna Nagar, Chennai',
+    area: '2,800 sq.ft · Turnkey',
+    image: 'img/prj-atrium-staircase.webp',
+    summary:
+      'Board-formed fair-faced concrete shear wall paired with a folded cantilevered RCC staircase clad in solid teak treads under a solar-shielded skylight.',
+    engineering: [
+      'Precision steel-shuttered folded slab cast with zero visible plaster joints',
+      'Stack-effect skylight ventilation exhausting warm indoor air naturally',
+      'Frameless toughened laminated glass balustrade anchored cleanly into slab',
     ],
   },
   {
     id: 'double-height-living',
-    code: 'PRJ // 03',
+    code: 'PRJ // 04',
     category: 'Bespoke Interior',
     title: 'Double-Height Daylight Living Hall',
     location: 'Adyar, Chennai',
@@ -228,22 +244,6 @@ export const PROJECTS: ProjectStudy[] = [
       'Cross-breeze window alignment reducing daytime AC dependency',
       'Acoustic timber slat wall paired with low-VOC mineral finishes',
       'Perimeter cove washes preserving full ceiling height',
-    ],
-  },
-  {
-    id: 'matte-island-kitchen',
-    code: 'PRJ // 04',
-    category: 'Modular System',
-    title: 'Monolithic Matte Island Kitchen',
-    location: 'T. Nagar & Velachery',
-    area: '240 sq.ft · Wet + Dry',
-    image: 'img/modular-kitchen.webp',
-    summary:
-      'Humidity-proof BWP marine ply cabinetry, heavy-load tandem steel drawers, linear magnetic track lights, and an oak breakfast island opening to greenery.',
-    engineering: [
-      'Zero standard MDF in wet zones to prevent Chennai coastal edge-peel',
-      'Pre-putty electrical conduit map for recessed linear & task lighting',
-      'Ergonomic 3-zone prep, cook, and wash clearance triangle',
     ],
   },
 ];
@@ -294,7 +294,7 @@ export const LEADERS = [
     code: 'STR // 01',
     image: 'img/director-hakeem.webp',
     width: 1100,
-    height: 1467,
+    height: 1408,
     bio: 'Leads structural engineering, R.C.C. column-beam precision, waterproofing chemistry, bar-bending verification, and transparent milestone execution on every turnkey Chennai site.',
     focus: ['RCC Structural Systems', 'BOQ & Cost Control', 'Turnkey Site QC'],
   },
@@ -304,8 +304,8 @@ export const LEADERS = [
     role: 'Principal Architect',
     code: 'ARC // 02',
     image: 'img/director-sanofar.webp',
-    width: 1100,
-    height: 1467,
+    width: 912,
+    height: 1156,
     bio: 'Directs architectural space planning, tropical daylighting, cross-ventilation orientation, timeless facade proportion, and coastal-durable interior material curation.',
     focus: ['Spatial Architecture', 'Passive Cooling', 'Bespoke Interiors'],
   },

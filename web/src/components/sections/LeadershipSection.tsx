@@ -25,43 +25,50 @@ export function LeadershipSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+        {/* Clean Uncropped 4:5 Portrait Cards (Zero Overlay Covering Faces or Attire) */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
           {LEADERS.map((leader) => (
             <article
               key={leader.name}
-              className="group rounded-3xl overflow-hidden bg-nas-alabaster border border-slate-200 hover:border-nas-amber transition-all shadow-sm hover:shadow-xl flex flex-col"
+              className="group rounded-3xl overflow-hidden bg-nas-alabaster border border-slate-200 hover:border-nas-amber transition-all shadow-sm hover:shadow-xl grid grid-cols-1 sm:grid-cols-12"
             >
-              <div className="relative aspect-[4/3] sm:aspect-[16/11] bg-nas-mist overflow-hidden border-b border-slate-200">
+              {/* Full Clear 4:5 Portrait Frame with Zero Text or Gradient Over Subject */}
+              <div className="sm:col-span-5 relative aspect-[4/5] sm:aspect-auto sm:min-h-[340px] bg-[#E2E6EC] overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-200">
                 <img
                   src={leader.image}
                   alt={`${leader.name}, ${leader.role} at NAS Design & Construction`}
                   width={leader.width}
                   height={leader.height}
                   loading="lazy"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-nas-midnight/90 via-nas-midnight/20 to-transparent" />
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between">
-                  <span className="inline-flex items-center bg-nas-navy text-white border border-nas-amber/65 px-3 py-1 rounded-full font-mono text-xs font-bold tracking-wide shadow">
-                    {leader.credential}
-                  </span>
-                  <span className="font-mono text-[11px] font-bold bg-white/90 text-nas-navy px-2.5 py-1 rounded-md shadow-sm">
-                    {leader.code}
-                  </span>
-                </div>
-                <div className="absolute bottom-5 left-6 right-6 text-white">
-                  <h3 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">
-                    {leader.name}
-                  </h3>
-                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-nas-amber font-bold mt-1">
-                    {leader.role}
-                  </p>
-                </div>
               </div>
 
-              <div className="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-5">
-                <p className="text-sm sm:text-base text-nas-slate leading-relaxed">{leader.bio}</p>
-                <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-200/80">
+              {/* Clean Editorial Details Panel Beside / Below Portrait */}
+              <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between gap-5">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <span className="inline-flex items-center bg-nas-navy text-white border border-nas-amber/65 px-3 py-1 rounded-full font-mono text-[11px] font-bold tracking-wide">
+                      {leader.credential}
+                    </span>
+                    <span className="font-mono text-[11px] font-bold text-nas-slate bg-white border border-slate-200 px-2.5 py-1 rounded-md">
+                      {leader.code}
+                    </span>
+                  </div>
+
+                  <h3 className="font-display text-2xl sm:text-[1.75rem] font-extrabold text-nas-navy tracking-tight leading-tight">
+                    {leader.name}
+                  </h3>
+                  <p className="font-mono text-xs uppercase tracking-[0.16em] text-nas-amber-text font-bold mt-1.5">
+                    {leader.role}
+                  </p>
+
+                  <div className="w-10 h-[2px] bg-nas-amber my-4" />
+
+                  <p className="text-sm text-nas-slate leading-relaxed">{leader.bio}</p>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-slate-200/80">
                   {leader.focus.map((tag) => (
                     <span
                       key={tag}

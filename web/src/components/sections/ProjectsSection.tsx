@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Check, MapPin, Ruler, X } from 'lucide-react';
 import { PROJECTS, type ProjectStudy } from '../../data/nas';
 
-const CATEGORIES = ['All', 'Residential Villa', 'Turnkey Civil', 'Bespoke Interior', 'Modular System'] as const;
+const CATEGORIES = ['All', 'Residential Villa', 'Cool-Roof & Civil', 'Structural Atrium', 'Bespoke Interior'] as const;
 
 export function ProjectsSection() {
   const [filter, setFilter] = useState<(typeof CATEGORIES)[number]>('All');

@@ -8,18 +8,17 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function HeroSection() {
   const wrapperRef = useRef<HTMLElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const rccLayerRef = useRef<HTMLDivElement>(null);
   const interiorLayerRef = useRef<HTMLDivElement>(null);
   const cadLayerRef = useRef<HTMLDivElement>(null);
   const scanLineRef = useRef<HTMLDivElement>(null);
   const [stageIdx, setStageIdx] = useState(0);
   const [scrollPct, setScrollPct] = useState(0);
+  const [videoPlaying, setVideoPlaying] = useState(true);
   const [tickerPaused, setTickerPaused] = useState(false);
 
   const applyStageVisuals = (p: number) => {
-    // p in [0..1]:
-    // 0.00 -> 0.48: Finished Villa -> Architectural X-Ray wipe into Twilight RCC Concrete Structure + CAD Grid
-    // 0.48 -> 1.00: RCC Concrete Structure -> Double-Height Daylight Interior Reveal
     const rccWipe = Math.max(0, Math.min(1, (p - 0.08) / 0.36));
     const intWipe = Math.max(0, Math.min(1, (p - 0.56) / 0.36));
     const cadOpacity = p < 0.5 ? Math.sin(rccWipe * Math.PI) * 0.85 : Math.max(0, (1 - intWipe) * 0.4);
@@ -48,20 +47,29 @@ export function HeroSection() {
   };
 
   useEffect(() => {
-    const el = wrapperRef.current;
-    if (!el) return;
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
+      if (videoRef.current) videoRef.current.pause();
+      setVideoPlaying(false);
       applyStageVisuals(0);
       return;
     }
+
+    if (videoRef.current) {
+      videoRef.current.play().catch(() => {
+        setVideoPlaying(false);
+      });
+    }
+
+    const el = wrapperRef.current;
+    if (!el) return;
 
     const mm = gsap.matchMedia();
     mm.add('(min-width: 768px)', () => {
       const trigger = ScrollTrigger.create({
         trigger: el,
         start: 'top top',
-        end: '+=180%',
+        end: '+=160%',
         pin: true,
         scrub: 0.45,
         anticipatePin: 1,
@@ -74,6 +82,17 @@ export function HeroSection() {
 
     return () => mm.revert();
   }, []);
+
+  const toggleVideo = () => {
+    const v = videoRef.current;
+    if (!v) return;
+    if (v.paused) {
+      v.play().then(() => setVideoPlaying(true)).catch(() => {});
+    } else {
+      v.pause();
+      setVideoPlaying(false);
+    }
+  };
 
   const jumpToStage = (idx: number) => {
     const targets = [0, 0.5, 0.96];
@@ -88,7 +107,7 @@ export function HeroSection() {
       ref={wrapperRef}
       className="relative min-h-[100svh] w-full overflow-hidden bg-nas-midnight text-white flex flex-col justify-between"
     >
-      {/* Layer 1 (Base LCP): Contemporary Dusk Residence */}
+      {/* Layer 1 (Base LCP + Live Architectural Motion Video): Ready for Gemini Omni Flash Swap */}
       <div className="absolute inset-0 z-0">
         <img
           src="img/hero-villa.webp"
@@ -96,8 +115,21 @@ export function HeroSection() {
           width={1024}
           height={1024}
           fetchPriority="high"
-          className="w-full h-full object-cover object-center scale-[1.03]"
+          className="w-full h-full object-cover object-center"
         />
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster="img/hero-villa.webp"
+          aria-label="NAS Design & Construction architectural showcase reel"
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        >
+          <source src="video/hero-architectural-reel.mp4" type="video/mp4" />
+        </video>
       </div>
 
       {/* Layer 2 (Scroll X-Ray Reveal): Exposed Fair-Faced RCC Concrete Frame */}
@@ -130,11 +162,11 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Architectural CAD Blueprint Overlay (fades in during X-Ray structural sweep) */}
+      {/* Architectural CAD Blueprint Overlay */}
       <div
         ref={cadLayerRef}
         className="absolute inset-0 z-[3] pointer-events-none blueprint-grid-dark transition-opacity duration-200"
-        style={{ opacity: 0.16 }}
+        style={{ opacity: 0.14 }}
         aria-hidden="true"
       >
         <svg viewBox="0 0 1440 900" className="w-full h-full opacity-55" preserveAspectRatio="none">
@@ -158,12 +190,12 @@ export function HeroSection() {
         className="absolute top-0 bottom-0 left-0 w-[2px] z-[4] pointer-events-none bg-nas-amber shadow-[0_0_24px_4px_rgba(253,165,2,0.85)] opacity-0"
       />
 
-      {/* Deep Architectural Gradient Scrim for Guaranteed Contrast */}
+      {/* Deep Architectural Gradient Scrim for Contrast */}
       <div
         className="absolute inset-0 z-[5] pointer-events-none"
         style={{
           background:
-            'linear-gradient(110deg, rgba(7, 22, 46, 0.88) 0%, rgba(0, 44, 98, 0.58) 48%, rgba(7, 22, 46, 0.72) 100%)',
+            'linear-gradient(110deg, rgba(7, 22, 46, 0.86) 0%, rgba(0, 44, 98, 0.54) 48%, rgba(7, 22, 46, 0.70) 100%)',
         }}
       />
 
@@ -174,7 +206,6 @@ export function HeroSection() {
       {/* Main Hero Editorial Stage */}
       <div className="relative z-10 flex-1 flex items-center pt-28 pb-16 md:pb-12 px-4 sm:px-8">
         <div className="mx-auto max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-          {/* Left Editorial Statement (meridian-dev editorial serif + display punch) */}
           <div className="lg:col-span-8">
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-nas-midnight/75 border border-nas-amber/45 backdrop-blur-md mb-6 shadow-lg">
               <span className="w-2 h-2 rounded-full bg-nas-amber" />
@@ -224,10 +255,10 @@ export function HeroSection() {
               </a>
             </div>
 
-            {/* Interactive 3-Stage X-Ray Switcher (clickable on both desktop & mobile!) */}
+            {/* Interactive 3-Stage Switcher + Video Playback Control */}
             <div className="mt-8 flex flex-wrap items-center gap-2">
               {[
-                { idx: 0, label: '01 Vision Villa' },
+                { idx: 0, label: '01 Motion Reel' },
                 { idx: 1, label: '02 RCC X-Ray' },
                 { idx: 2, label: '03 Interior Flow' },
               ].map((tab) => {
@@ -247,14 +278,34 @@ export function HeroSection() {
                   </button>
                 );
               })}
-              <span className="hidden md:inline-flex items-center gap-1.5 ml-2 font-mono text-[11px] text-slate-300">
+
+              <button
+                type="button"
+                onClick={toggleVideo}
+                aria-label={videoPlaying ? 'Pause hero video' : 'Play hero video'}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-nas-midnight/70 border border-white/20 hover:border-nas-amber text-slate-200 font-mono text-[11px] font-bold uppercase tracking-wider cursor-pointer"
+              >
+                {videoPlaying ? (
+                  <>
+                    <Pause className="w-3 h-3 text-nas-amber" aria-hidden="true" />
+                    <span>Pause</span>
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-3 h-3 text-nas-amber" aria-hidden="true" />
+                    <span>Play</span>
+                  </>
+                )}
+              </button>
+
+              <span className="hidden md:inline-flex items-center gap-1.5 ml-1 font-mono text-[11px] text-slate-300">
                 <ArrowDown className="w-3.5 h-3.5 text-nas-amber" aria-hidden="true" />
-                Scroll to X-Ray build ({String(scrollPct).padStart(2, '0')}%)
+                Scroll ({String(scrollPct).padStart(2, '0')}%)
               </span>
             </div>
           </div>
 
-          {/* Right Floating Architectural Glass Telemetry Cards (meridian-dev signature) */}
+          {/* Right Floating Architectural Glass Telemetry Cards */}
           <div className="lg:col-span-4 flex flex-row lg:flex-col gap-3 sm:gap-4 justify-start lg:items-end">
             <div className="flex-1 lg:flex-none lg:w-64 rounded-2xl bg-nas-midnight/65 border border-white/18 backdrop-blur-md p-4 sm:p-5 shadow-xl">
               <div className="font-mono text-[10px] font-bold uppercase tracking-[0.18em] text-nas-amber">
@@ -283,7 +334,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Bottom Live Credibility Ticker (Vinara-inspired + WCAG 2.2.2 Pause Control) */}
+      {/* Bottom Live Credibility Ticker */}
       <div className="relative z-10 border-t border-white/15 bg-nas-navy/95 backdrop-blur-md">
         <div className="flex items-center">
           <div className="flex-1 overflow-hidden py-3">

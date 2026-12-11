@@ -1,13 +1,45 @@
 import { FormEvent, useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
-import { INQUIRY_INTERESTS, STUDIO } from '../../data/nas';
+import { ArrowUpRight, Check, Mail, MapPin, MessageCircle, Phone, Sparkles } from 'lucide-react';
+import {
+  CONSULTATION_REF_PRESETS,
+  INQUIRY_INTERESTS,
+  STUDIO,
+  type ConsultationRefPreset,
+} from '../../data/nas';
 
 export function ContactSection() {
   const [selectedInterest, setSelectedInterest] = useState<string>(INQUIRY_INTERESTS[0]);
+  const [activeRef, setActiveRef] = useState<ConsultationRefPreset | null>(null);
+  const [messageText, setMessageText] = useState('');
+  const [lastWhatsappUrl, setLastWhatsappUrl] = useState<string>(STUDIO.whatsappHref);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [modalOpen, setModalOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const rawRef = (params.get('ref') || params.get('kw') || params.get('campaign') || '').trim().toUpperCase();
+    if (!rawRef) return;
+
+    const matched: ConsultationRefPreset =
+      CONSULTATION_REF_PRESETS[rawRef] || {
+        keyword: rawRef,
+        title: `Social Reel Inquiry (${rawRef})`,
+        scope: INQUIRY_INTERESTS[0],
+        promptHint: `Came from NAS video keyword "${rawRef}". Sharing my Chennai project details (plot/area & locality): `,
+      };
+
+    setActiveRef(matched);
+    setSelectedInterest(matched.scope);
+    setMessageText(matched.promptHint);
+
+    // Smoothly bring the consultation form into view for DM / Bio deep-link traffic
+    const timer = window.setTimeout(() => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -15,6 +47,20 @@ export function ContactSection() {
     if (modalOpen && !dialog.open) dialog.showModal();
     else if (!modalOpen && dialog.open) dialog.close();
   }, [modalOpen]);
+
+  const buildWhatsappHref = (name: string, phone: string, scope: string, details: string) => {
+    const refLine = activeRef ? `\nReel Keyword: ${activeRef.keyword}` : '';
+    const text = [
+      'Hello NAS Design & Construction,',
+      `Name: ${name || 'Website Visitor'}`,
+      phone ? `Phone: ${phone}` : '',
+      `Scope: ${scope}${refLine}`,
+      details ? `Brief: ${details}` : '',
+    ]
+      .filter(Boolean)
+      .join('\n');
+    return `https://wa.me/919952240055?text=${encodeURIComponent(text)}`;
+  };
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -24,7 +70,20 @@ export function ContactSection() {
 
     try {
       const formData = new FormData(formEl);
+      const nameVal = String(formData.get('Name') || '');
+      const phoneVal = String(formData.get('Phone') || '');
+      const msgVal = String(formData.get('Message') || '');
       formData.set('Inquiry Type', selectedInterest);
+      formData.set(
+        'Lead Source',
+        activeRef ? `Auto-DM / Reel Keyword: ${activeRef.keyword} (${activeRef.title})` : 'Direct Website Visit'
+      );
+      formData.set(
+        'subject',
+        activeRef
+          ? `[${activeRef.keyword}] New Consultation Inquiry | NAS Design & Construction`
+          : 'New Consultation Inquiry | NAS Design & Construction'
+      );
 
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -34,7 +93,9 @@ export function ContactSection() {
       const data = await res.json();
 
       if (res.ok && data.success) {
+        setLastWhatsappUrl(buildWhatsappHref(nameVal, phoneVal, selectedInterest, msgVal));
         formEl.reset();
+        setMessageText('');
         setModalOpen(true);
       } else {
         setErrorMsg('Could not send right now. Please try again or message us directly on WhatsApp.');
@@ -168,6 +229,20 @@ export function ContactSection() {
               </span>
             </div>
 
+            {activeRef && (
+              <div className="mb-7 rounded-2xl border border-nas-amber/55 bg-nas-amber/12 px-4 py-3.5 flex items-start gap-3">
+                <Sparkles className="w-4 h-4 text-nas-amber shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="text-xs sm:text-sm">
+                  <div className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-nas-amber">
+                    Direct Consultation Link · Keyword: {activeRef.keyword}
+                  </div>
+                  <p className="text-slate-100 mt-0.5 leading-snug">
+                    {activeRef.title} pre-selected below. Add your Chennai locality and number to lock your studio review.
+                  </p>
+                </div>
+              </div>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-7">
               <input type="hidden" name="access_key" value={STUDIO.web3formsKey} />
               <input
@@ -278,6 +353,8 @@ export function ContactSection() {
                   name="Message"
                   rows={3}
                   required
+                  value={messageText}
+                  onChange={(e) => setMessageText(e.target.value)}
                   placeholder="Share your plot size, Chennai neighborhood (e.g. Anna Nagar, Adyar, Nungambakkam), built-up area, or renovation goals..."
                   className="w-full bg-transparent border-b border-white/25 focus:border-nas-amber py-3 text-white placeholder:text-slate-500 focus:outline-none transition-colors resize-y"
                 />
@@ -409,13 +486,24 @@ export function ContactSection() {
           <p className="text-sm sm:text-base text-nas-slate mb-7 leading-relaxed">
             Thank you. Our Nungambakkam architecture and civil engineering team has received your project brief and will respond within 24 hours.
           </p>
-          <button
-            type="button"
-            onClick={() => setModalOpen(false)}
-            className="w-full bg-nas-navy hover:bg-nas-amber text-white hover:text-nas-navy py-3.5 px-6 rounded-full font-display font-bold uppercase tracking-wider transition-all cursor-pointer"
-          >
-            Close
-          </button>
+          <div className="space-y-3">
+            <a
+              href={lastWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center gap-2 bg-nas-amber hover:bg-nas-amber-hover text-nas-navy py-3.5 px-6 rounded-full font-display text-sm font-extrabold uppercase tracking-wider transition-all shadow-md"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Also Send Brief on WhatsApp</span>
+            </a>
+            <button
+              type="button"
+              onClick={() => setModalOpen(false)}
+              className="w-full bg-nas-navy hover:bg-nas-navy/90 text-white py-3 px-6 rounded-full font-display text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+            >
+              Close
+            </button>
+          </div>
         </div>
       </dialog>
     </footer>

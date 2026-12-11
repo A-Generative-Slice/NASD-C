@@ -319,3 +319,97 @@ export const INQUIRY_INTERESTS = [
   'Modular Kitchen',
   'Home Renovation',
 ] as const;
+
+export interface ConsultationRefPreset {
+  keyword: string;
+  title: string;
+  scope: (typeof INQUIRY_INTERESTS)[number];
+  promptHint: string;
+}
+
+export const CONSULTATION_REF_PRESETS: Record<string, ConsultationRefPreset> = {
+  BUDGET: {
+    keyword: 'BUDGET',
+    title: 'Transparent BOQ & Pre-Plaster Electrical Coordination',
+    scope: 'Bespoke Interiors',
+    promptHint: 'Want a transparent pre-plaster BOQ & electrical/carpentry coordination plan in Chennai (sq.ft & locality): ',
+  },
+  WIRING: {
+    keyword: 'WIRING',
+    title: 'Electrical & Carpentry Pre-Plaster Coordination',
+    scope: 'Bespoke Interiors',
+    promptHint: 'Need pre-putty electrical + carpentry layout coordination for my Chennai project (sq.ft & locality): ',
+  },
+  BEDROOM: {
+    keyword: 'BEDROOM',
+    title: 'Bedroom Floor Plan & Clearance Audit',
+    scope: 'Architectural Design',
+    promptHint: 'Looking for a CAD bedroom / floor-plan review for my Chennai home (room size & locality): ',
+  },
+  BUILD: {
+    keyword: 'BUILD',
+    title: 'Concepts To Concrete Turnkey Studio Review',
+    scope: 'New Villa / Home Build',
+    promptHint: 'Planning a residential build in Chennai (plot dimensions, floors & locality): ',
+  },
+  PLAN: {
+    keyword: 'PLAN',
+    title: 'Chennai Plot Zoning & Floor Plan Feasibility',
+    scope: 'Architectural Design',
+    promptHint: 'Need a 2D CAD floor plan & zoning review for my Chennai plot (size, facing & locality): ',
+  },
+  COOL: {
+    keyword: 'COOL',
+    title: 'Passive Cooling & Thermal Heat-Buffer Review',
+    scope: 'Architectural Design',
+    promptHint: 'Want a Chennai climate, cross-ventilation, or cool-roof review for my home (plot facing & locality): ',
+  },
+  CRACK: {
+    keyword: 'CRACK',
+    title: 'Structural Health, Waterproofing & Renovation Audit',
+    scope: 'Home Renovation',
+    promptHint: 'Need structural / dampness / crack-prevention inspection for my Chennai property (age & locality): ',
+  },
+  KITCHEN: {
+    keyword: 'KITCHEN',
+    title: 'Ergonomic Modular Kitchen & Coastal BWP Spec',
+    scope: 'Modular Kitchen',
+    promptHint: 'Planning a modular kitchen in Chennai (approximate size & locality): ',
+  },
+  SUMP: {
+    keyword: 'SUMP',
+    title: 'Civil Foundation, Sump & Waterproofing Review',
+    scope: 'Turnkey Civil Construction',
+    promptHint: 'Planning civil construction / site layout in Chennai (plot size & locality): ',
+  },
+  PLY: {
+    keyword: 'PLY',
+    title: 'Coastal-Safe BWP Marine Ply & Interior Spec',
+    scope: 'Bespoke Interiors',
+    promptHint: 'Planning humidity-resistant interiors in Chennai (BHK / sq.ft & locality): ',
+  },
+  WEST: {
+    keyword: 'WEST',
+    title: 'West-Facing Chennai Plot Thermal Planning',
+    scope: 'New Villa / Home Build',
+    promptHint: 'Have a West-facing Chennai plot and need heat-buffered architectural design (plot size & locality): ',
+  },
+  STAIR: {
+    keyword: 'STAIR',
+    title: 'Narrow Plot Staircase & Plinth Optimization',
+    scope: 'Architectural Design',
+    promptHint: 'Need smart staircase and space optimization on my Chennai plot (width x depth & locality): ',
+  },
+  BATH: {
+    keyword: 'BATH',
+    title: 'Compact Bathroom Wet/Dry Zoning & Waterproofing',
+    scope: 'Home Renovation',
+    promptHint: 'Need compact bathroom planning or sunken-slab waterproofing review in Chennai (locality): ',
+  },
+  CONSULT: {
+    keyword: 'CONSULT',
+    title: 'Direct Studio Feasibility Consultation',
+    scope: 'New Villa / Home Build',
+    promptHint: 'Would like to book a feasibility review at the Nungambakkam studio (project type & locality): ',
+  },
+};

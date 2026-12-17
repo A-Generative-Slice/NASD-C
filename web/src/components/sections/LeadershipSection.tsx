@@ -1,11 +1,57 @@
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LEADERS } from '../../data/nas';
+import { useArchitecturalReveal } from '../../hooks/useMotionPrimitives';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function LeadershipSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const portraitRefs = useRef<(HTMLImageElement | null)[]>([]);
+
+  useArchitecturalReveal(sectionRef);
+
+  // Subtle compositor vertical portrait parallax on desktop only
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+      portraitRefs.current.forEach((img) => {
+        if (!img) return;
+        gsap.fromTo(
+          img,
+          { yPercent: -3, scale: 1.06 },
+          {
+            yPercent: 3,
+            scale: 1.06,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: img.parentElement,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.4,
+            },
+          }
+        );
+      });
+    });
+
+    return () => mm.revert();
+  }, []);
+
   return (
-    <section id="leadership" className="py-24 sm:py-32 bg-white border-b border-nas-navy/10">
+    <section
+      id="leadership"
+      ref={sectionRef}
+      className="py-24 sm:py-32 bg-white border-b border-nas-navy/10"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <div className="max-w-2xl">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div data-reveal="heading" className="max-w-2xl">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-nas-amber-text mb-3">
               06 // Principal Leadership
             </p>
@@ -20,27 +66,39 @@ export function LeadershipSection() {
             </p>
           </div>
 
-          <div className="font-mono text-xs font-bold text-nas-navy bg-nas-mist border border-nas-navy/12 px-4 py-2.5 rounded-full self-start md:self-auto">
+          <div
+            data-reveal="up"
+            className="font-mono text-xs font-bold text-nas-navy bg-nas-mist border border-nas-navy/12 px-4 py-2.5 rounded-full self-start md:self-auto"
+          >
             DUAL REVIEW ON EVERY DRAWING
           </div>
         </div>
 
+        <div data-reveal="rule" className="w-full h-px bg-nas-navy/10 mb-12" />
+
         {/* Clean Uncropped 4:5 Portrait Cards (Zero Overlay Covering Faces or Attire) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
-          {LEADERS.map((leader) => (
+        <div data-reveal="stagger-group" className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
+          {LEADERS.map((leader, idx) => (
             <article
               key={leader.name}
-              className="group rounded-3xl overflow-hidden bg-nas-alabaster border border-slate-200 hover:border-nas-amber transition-all shadow-sm hover:shadow-xl grid grid-cols-1 sm:grid-cols-12"
+              data-reveal-item
+              className="group rounded-3xl overflow-hidden bg-nas-alabaster border border-slate-200 hover:border-nas-amber transition-[border-color,box-shadow] duration-300 shadow-sm hover:shadow-xl grid grid-cols-1 sm:grid-cols-12"
             >
               {/* Full Clear 4:5 Portrait Frame with Zero Text or Gradient Over Subject */}
-              <div className="sm:col-span-5 relative aspect-[4/5] sm:aspect-auto sm:min-h-[340px] bg-[#E2E6EC] overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-200">
+              <div
+                data-reveal="clip"
+                className="sm:col-span-5 relative aspect-[4/5] sm:aspect-auto sm:min-h-[340px] bg-[#E2E6EC] overflow-hidden border-b sm:border-b-0 sm:border-r border-slate-200"
+              >
                 <img
+                  ref={(img) => {
+                    portraitRefs.current[idx] = img;
+                  }}
                   src={leader.image}
                   alt={`${leader.name}, ${leader.role} at NAS Design & Construction`}
                   width={leader.width}
                   height={leader.height}
                   loading="lazy"
-                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="w-full h-full object-cover object-top will-change-transform transition-transform duration-700 group-hover:scale-[1.03]"
                 />
               </div>
 

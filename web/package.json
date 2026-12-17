@@ -5,11 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build && node scripts/sync-root.mjs",
+    "build:dist": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "framer-motion": "^12.6.0",
     "gsap": "^3.12.7",
     "lenis": "^1.2.3",
     "lucide-react": "^0.487.0",

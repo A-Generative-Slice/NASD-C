@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { MANIFESTO_WORDS, STUDIO_STATS } from '../../data/nas';
+import { useArchitecturalReveal } from '../../hooks/useMotionPrimitives';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,6 +11,7 @@ const HIGHLIGHT_WORDS = new Set([
   'structural',
   'NAS',
   'Design',
+  '&',
   'Construction,',
   'daylight',
   'cross-ventilation',
@@ -20,6 +22,8 @@ export function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const wordsRef = useRef<(HTMLSpanElement | null)[]>([]);
   const statsRef = useRef<(HTMLSpanElement | null)[]>([]);
+
+  useArchitecturalReveal(sectionRef);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -35,9 +39,9 @@ export function AboutSection() {
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 74%',
-              end: 'center 42%',
-              scrub: 0.6,
+              start: 'top 84%',
+              end: 'top 28%',
+              scrub: 0.45,
             },
           }
         );
@@ -54,7 +58,7 @@ export function AboutSection() {
         const obj = { val: 0 };
         gsap.to(obj, {
           val: stat.value,
-          duration: 1.4,
+          duration: 1.35,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: el,
@@ -79,8 +83,8 @@ export function AboutSection() {
       className="py-24 sm:py-32 bg-nas-alabaster border-b border-nas-navy/10"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div data-reveal="heading">
             <p className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-nas-amber-text mb-3">
               01 // Studio Manifesto
             </p>
@@ -92,14 +96,17 @@ export function AboutSection() {
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-3.5 bg-white border border-nas-navy/12 rounded-2xl px-4 py-3 shadow-sm self-start md:self-auto">
+          <div
+            data-reveal="up"
+            className="inline-flex items-center gap-3.5 bg-white border border-nas-navy/12 rounded-2xl px-4 py-3 shadow-sm self-start md:self-auto"
+          >
             <img
-              src="assets/nas-logo-light.png"
+              src="assets/nas-logo-mark.png"
               alt="NAS Seal"
-              width={44}
+              width={40}
               height={40}
               loading="lazy"
-              className="h-10 w-auto object-contain"
+              className="h-10 w-10 object-contain"
             />
             <div className="border-l border-nas-navy/12 pl-3.5">
               <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-nas-amber-text">
@@ -112,8 +119,13 @@ export function AboutSection() {
           </div>
         </div>
 
+        <div data-reveal="rule" className="w-full h-px bg-nas-navy/12 mb-10" />
+
         {/* Scroll-Scrubbed Word Reveal Manifesto */}
-        <div className="bg-white border border-nas-navy/10 rounded-3xl p-7 sm:p-12 lg:p-14 shadow-[0_12px_40px_rgba(7,22,46,0.05)]">
+        <div
+          data-reveal="up"
+          className="bg-white border border-nas-navy/10 rounded-3xl p-7 sm:p-12 lg:p-14 shadow-[0_12px_40px_rgba(7,22,46,0.05)]"
+        >
           <p className="font-display text-2xl sm:text-3xl lg:text-[2.35rem] font-bold leading-[1.32] tracking-[-0.02em] text-nas-navy">
             {MANIFESTO_WORDS.map((word, idx) => {
               const isHighlight = HIGHLIGHT_WORDS.has(word);
@@ -123,7 +135,7 @@ export function AboutSection() {
                   ref={(el) => {
                     wordsRef.current[idx] = el;
                   }}
-                  className={`inline-block mr-[0.28em] transition-opacity ${
+                  className={`inline-block mr-[0.28em] ${
                     isHighlight ? 'text-nas-amber-text' : 'text-nas-navy'
                   }`}
                 >
@@ -135,11 +147,15 @@ export function AboutSection() {
         </div>
 
         {/* Animated Engineering Proof Metrics */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-8">
+        <div
+          data-reveal="stagger-group"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mt-8"
+        >
           {STUDIO_STATS.map((stat, idx) => (
             <div
               key={stat.label}
-              className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-sm hover:border-nas-amber transition-colors"
+              data-reveal-item
+              className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 shadow-sm hover:border-nas-amber hover:-translate-y-1 hover:shadow-md transition-[border-color,transform,box-shadow] duration-300"
             >
               <div className="font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-nas-slate mb-2">
                 METRIC 0{idx + 1}

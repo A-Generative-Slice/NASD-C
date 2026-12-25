@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
 
+# Search & AI retrieval bots explicitly welcome for public studio pages
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://nasdesignconstruction.com/sitemap.xml
+# LLM summary: https://nasdesignconstruction.com/llms.txt

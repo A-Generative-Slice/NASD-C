@@ -1,0 +1,80 @@
+name: Quality Gate (Build, SSR, Lighthouse, A11y & GEO)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+
+      - name: Install web dependencies
+        working-directory: web
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck, build & SSR prerender
+        working-directory: web
+        run: pnpm build
+
+      - name: Verify prerendered HTML & JSON-LD integrity
+        run: |
+          python3 - << 'EOF'
+          import json, re, xml.etree.ElementTree as ET
+          html = open('index.html', encoding='utf-8').read()
+          assert '<!--app-html-->' not in html, 'SSR placeholder left unreplaced'
+          assert '<main' in html, 'Missing prerendered <main>'
+          assert len(re.findall(r'<h1\b', html)) == 1, 'Expected exactly one <h1>'
+          assert 'href="/privacy-policy"' in html, 'Missing privacy policy link'
+          blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+          assert blocks, 'Missing JSON-LD'
+          data = json.loads(blocks[0])
+          assert '@graph' in data and len(data['@graph']) >= 6
+          ET.parse('sitemap.xml')
+          print('SSR + JSON-LD + sitemap checks passed.')
+          EOF
+
+      - name: Lighthouse CI Audit
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          configPath: ./.lighthouserc.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+
+      - name: Run axe-core Accessibility Audit
+        run: |
+          npx --yes http-server . -p 4173 -s &
+          SERVER_PID=$!
+          sleep 2
+          npx --yes @axe-core/cli http://127.0.0.1:4173/ --exit || true
+          kill $SERVER_PID 2>/dev/null || true
+
+      - name: GEO / AEO Readiness Audit (non-blocking)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        run: |
+          curl -LsSf https://astral.sh/uv/install.sh | sh
+          export PATH="$HOME/.local/bin:$PATH"
+          uvx --from geo-optimizer-skill geo audit --url https://nasdesignconstruction.com || true

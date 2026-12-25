@@ -1,6 +1,7 @@
 import { type KeyboardEvent, type PointerEvent, useRef, useState } from 'react';
 import { Check, Grid3X3, MoveHorizontal, Sun, Wind } from 'lucide-react';
 import { useArchitecturalReveal, useInViewport } from '../../hooks/useMotionPrimitives';
+import { trackEvent } from '../../lib/analytics';
 
 type AuditView = 'compare' | 'wipe' | 'before' | 'after';
 
@@ -90,8 +91,8 @@ function BeforePlanSvg({ showSun, showWind, showGrid, paused }: PlanSvgProps) {
         <circle cx="171" cy="55" r="14" fill="none" stroke="#E05A47" strokeDasharray="3 3" strokeWidth="1.4" />
         <rect x="272" y="148" width="14" height="14" fill="#E05A47" />
         <circle cx="279" cy="155" r="14" fill="none" stroke="#E05A47" strokeDasharray="3 3" strokeWidth="1.4" />
-        <text x="227" y="184" textAnchor="middle" fill="#475569" fontFamily="JetBrains Mono" fontSize="8.5" fontWeight="700">
-          OFF-GRID COLUMNS CLASHING INTO ROOMS
+        <text x="276" y="185" textAnchor="middle" fill="#475569" fontFamily="JetBrains Mono" fontSize="7.6" fontWeight="700">
+          OFF-GRID COLUMNS CLASHING IN ROOMS
         </text>
       </g>
     </svg>
@@ -146,10 +147,10 @@ function AfterPlanSvg({ showSun, showWind, showGrid, paused }: PlanSvgProps) {
       </g>
 
       <rect x="148" y="56" width="144" height="104" fill="#FDA502" fillOpacity="0.16" stroke="#FDA502" strokeWidth="1.8" />
-      <text x="220" y="102" textAnchor="middle" fill="#002C62" fontFamily="JetBrains Mono" fontSize="10.5" fontWeight="700">
+      <text x="220" y="79" textAnchor="middle" fill="#002C62" fontFamily="JetBrains Mono" fontSize="10" fontWeight="700">
         OPEN LIVING
       </text>
-      <text x="220" y="118" textAnchor="middle" fill="#B45309" fontFamily="JetBrains Mono" fontSize="8.5" fontWeight="700">
+      <text x="220" y="93" textAnchor="middle" fill="#B45309" fontFamily="JetBrains Mono" fontSize="8" fontWeight="700">
         DAYLIGHT AXIS
       </text>
 
@@ -269,7 +270,7 @@ export function SpatialAuditSection() {
 
           <div
             data-reveal="up"
-            className="inline-flex flex-wrap items-center gap-1 bg-white p-1.5 rounded-full border border-nas-navy/15 shadow-sm self-start lg:self-auto"
+            className="w-full sm:w-auto grid grid-cols-2 sm:inline-flex items-center gap-1 bg-white p-1.5 rounded-2xl sm:rounded-full border border-nas-navy/15 shadow-sm self-start lg:self-auto"
             role="tablist"
             aria-label="Spatial Audit Comparison Mode"
           >
@@ -287,9 +288,12 @@ export function SpatialAuditSection() {
                   tabIndex={active ? 0 : -1}
                   aria-selected={active}
                   aria-controls="spatial-audit-panel"
-                  onClick={() => setMode(tab.id)}
+                  onClick={() => {
+                    setMode(tab.id);
+                    trackEvent('cad_lab_interact', { action: 'mode', value: tab.id });
+                  }}
                   onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                  className={`px-3.5 sm:px-4 py-2 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
+                  className={`whitespace-nowrap px-3 sm:px-4 py-2 rounded-xl sm:rounded-full font-mono text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
                     active
                       ? tab.id === 'before'
                         ? 'bg-nas-coral text-white shadow-sm'
@@ -312,7 +316,12 @@ export function SpatialAuditSection() {
           <button
             type="button"
             aria-pressed={showSun}
-            onClick={() => setShowSun((s) => !s)}
+            onClick={() => {
+              setShowSun((s) => {
+                trackEvent('cad_lab_interact', { action: 'toggle_sun', value: String(!s) });
+                return !s;
+              });
+            }}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-mono text-xs font-bold border transition-all cursor-pointer ${
               showSun
                 ? 'bg-nas-amber/20 border-nas-amber text-nas-navy'
@@ -325,7 +334,12 @@ export function SpatialAuditSection() {
           <button
             type="button"
             aria-pressed={showWind}
-            onClick={() => setShowWind((w) => !w)}
+            onClick={() => {
+              setShowWind((w) => {
+                trackEvent('cad_lab_interact', { action: 'toggle_wind', value: String(!w) });
+                return !w;
+              });
+            }}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-mono text-xs font-bold border transition-all cursor-pointer ${
               showWind
                 ? 'bg-nas-navy text-white border-nas-navy'
@@ -338,7 +352,12 @@ export function SpatialAuditSection() {
           <button
             type="button"
             aria-pressed={showGrid}
-            onClick={() => setShowGrid((g) => !g)}
+            onClick={() => {
+              setShowGrid((g) => {
+                trackEvent('cad_lab_interact', { action: 'toggle_grid', value: String(!g) });
+                return !g;
+              });
+            }}
             className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-mono text-xs font-bold border transition-all cursor-pointer ${
               showGrid
                 ? 'bg-nas-navy/10 border-nas-navy/40 text-nas-navy'

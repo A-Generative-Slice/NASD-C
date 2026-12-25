@@ -1,14 +1,195 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://nasdesignconstruction.com/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://nasdesignconstruction.com/img/hero-villa.webp</image:loc>
+      <image:title>Cantilevered Dusk Residence — Contemporary Chennai Villa by NAS Design &amp; Construction</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nasdesignconstruction.com/img/rcc-structure.webp</image:loc>
+      <image:title>Cantilevered RCC Structural Frame — Turnkey Civil Engineering, Chennai</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nasdesignconstruction.com/img/interior-daylight.webp</image:loc>
+      <image:title>Double-Height Daylight Living Hall — Adyar, Chennai</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nasdesignconstruction.com/img/prj-terrace-coolroof.webp</image:loc>
+      <image:title>Coastal Cool-Roof Terrace Pavilion — Thiruvanmiyur &amp; ECR, Chennai</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nasdesignconstruction.com/img/prj-atrium-staircase.webp</image:loc>
+      <image:title>Sculptural Concrete &amp; Teak Atrium — Anna Nagar, Chennai</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nasdesignconstruction.com/img/svc-courtyard-villa.webp</image:loc>
+      <image:title>Climate-Responsive Residential Architecture — Chennai</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nasdesignconstruction.com/img/modular-kitchen.webp</image:loc>
+      <image:title>Coastal BWP Marine Ply Modular Kitchen — Chennai</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nasdesignconstruction.com/img/director-hakeem.webp</image:loc>
+      <image:title>N. Abdul Hakeem (B.Tech Civil), Director &amp; Civil Engineer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://nasdesignconstruction.com/img/director-sanofar.webp</image:loc>
+      <image:title>A. Roshan Sanofar (B.Arch), Principal Architect</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/pricing/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/services/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/services/architectural-design/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/services/turnkey-civil-construction/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/services/bespoke-interiors/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/services/modular-kitchens/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/services/compact-plot-optimization/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/services/structural-renovation/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/locations/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/locations/nungambakkam/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/locations/anna-nagar/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/locations/adyar/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/locations/thiruvanmiyur/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/locations/ecr/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/locations/omr/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/locations/velachery/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/locations/t-nagar/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/guides/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/guides/house-construction-cost-chennai/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/guides/boq-vs-per-sqft-package-chennai/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/guides/west-facing-plot-cooling-chennai/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/guides/cmda-gcc-approval-checklist-chennai/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/guides/bwp-marine-ply-vs-hdhmr-chennai/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nasdesignconstruction.com/guides/chennai-soil-test-foundation-guide/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://nasdesignconstruction.com/privacy-policy</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-25</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

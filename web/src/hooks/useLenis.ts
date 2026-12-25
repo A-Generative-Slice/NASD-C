@@ -111,28 +111,54 @@ export function useLenis() {
       };
     }
 
-    const lenis = new Lenis({
-      duration: 1.1,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      syncTouch: false,
-    });
-    activeLenis = lenis;
-    if (scrollLockCount > 0) lenis.stop();
+    let cancelled = false;
+    let lenis: Lenis | null = null;
+    let tick: ((time: number) => void) | null = null;
+    let fallbackTimer = 0;
 
-    lenis.on('scroll', ScrollTrigger.update);
+    // Defer Lenis until webfonts finish loading to avoid CLS & ScrollTrigger offset drift
+    const startLenis = () => {
+      if (cancelled || lenis) return;
+      if (fallbackTimer) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = 0;
+      }
 
-    const tick = (time: number) => {
-      lenis.raf(time * 1000);
+      lenis = new Lenis({
+        duration: 1.1,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        syncTouch: false,
+      });
+      activeLenis = lenis;
+      if (scrollLockCount > 0) lenis.stop();
+
+      lenis.on('scroll', ScrollTrigger.update);
+
+      tick = (time: number) => {
+        lenis?.raf(time * 1000);
+      };
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+      ScrollTrigger.refresh();
     };
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+
+    if (document.fonts && typeof document.fonts.ready?.then === 'function') {
+      document.fonts.ready.then(startLenis).catch(startLenis);
+      fallbackTimer = window.setTimeout(startLenis, 1500);
+    } else {
+      startLenis();
+    }
 
     return () => {
+      cancelled = true;
+      if (fallbackTimer) window.clearTimeout(fallbackTimer);
       document.removeEventListener('click', onAnchorClick);
-      gsap.ticker.remove(tick);
-      lenis.destroy();
-      if (activeLenis === lenis) activeLenis = null;
+      if (tick) gsap.ticker.remove(tick);
+      if (lenis) {
+        lenis.destroy();
+        if (activeLenis === lenis) activeLenis = null;
+      }
     };
   }, []);
 }

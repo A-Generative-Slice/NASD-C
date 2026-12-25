@@ -2,8 +2,9 @@ import { type PointerEvent, useCallback, useEffect, useLayoutEffect, useRef, use
 import gsap from 'gsap';
 import { Flip } from 'gsap/Flip';
 import { ArrowUpRight, Check, MapPin, Ruler, X } from 'lucide-react';
-import { PROJECTS, type InquiryDraft, type ProjectStudy } from '../../data/nas';
+import { buildWebpSrcSet, PROJECTS, type InquiryDraft, type ProjectStudy } from '../../data/nas';
 import { lockScroll, unlockScroll } from '../../hooks/useLenis';
+import { trackEvent } from '../../lib/analytics';
 import { useArchitecturalReveal, useHorizontalSnapSync } from '../../hooks/useMotionPrimitives';
 
 gsap.registerPlugin(Flip);
@@ -168,8 +169,8 @@ export function ProjectsSection({ onRequestSimilar }: ProjectsSectionProps) {
             </h2>
           </div>
 
-          {/* Balanced Filter Pills (4 All / 2 Villas & Structure / 2 Climate & Interiors) */}
-          <div data-reveal="up" className="flex flex-wrap gap-2">
+          {/* Balanced Filter Pills (single clean row on desktop) */}
+          <div data-reveal="up" className="flex flex-wrap lg:flex-nowrap gap-2 shrink-0">
             {FILTER_GROUPS.map((cat) => {
               const active = filter === cat;
               const count =
@@ -182,7 +183,7 @@ export function ProjectsSection({ onRequestSimilar }: ProjectsSectionProps) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => handleFilterChange(cat)}
-                  className={`min-h-[40px] px-4 py-2 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+                  className={`whitespace-nowrap min-h-[40px] px-3.5 sm:px-4 py-2 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
                     active
                       ? 'bg-nas-amber text-nas-navy border-nas-amber shadow-md'
                       : 'bg-white/8 text-slate-200 border-white/15 hover:border-nas-amber/60 hover:text-white'
@@ -211,11 +212,13 @@ export function ProjectsSection({ onRequestSimilar }: ProjectsSectionProps) {
               onPointerEnter={onCardEnter}
               onPointerMove={onCardMove}
               onPointerLeave={onCardLeave}
-              className="snap-center md:snap-start group shrink-0 w-[84vw] sm:w-[70vw] md:w-auto rounded-3xl overflow-hidden bg-nas-midnight border border-white/12 hover:border-nas-amber/75 transition-[border-color,box-shadow] duration-300 shadow-xl flex flex-col will-change-transform"
+              className="snap-start group shrink-0 w-[84vw] sm:w-[70vw] md:w-auto rounded-3xl overflow-hidden bg-nas-midnight border border-white/12 hover:border-nas-amber/75 transition-[border-color,box-shadow] duration-300 shadow-xl flex flex-col will-change-transform"
             >
               <div className="relative aspect-[16/10] overflow-hidden bg-nas-midnight">
                 <img
                   src={project.image}
+                  srcSet={buildWebpSrcSet(project.image)}
+                  sizes="(max-width: 767px) 84vw, (max-width: 1279px) 46vw, 600px"
                   alt={`${project.title} by NAS Design & Construction`}
                   width={1376}
                   height={768}
@@ -257,7 +260,10 @@ export function ProjectsSection({ onRequestSimilar }: ProjectsSectionProps) {
                   </span>
                   <button
                     type="button"
-                    onClick={() => setSelected(project)}
+                    onClick={() => {
+                      setSelected(project);
+                      trackEvent('dossier_open', { project_id: project.id, title: project.title });
+                    }}
                     className="nas-cta-sheen inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-nas-navy hover:bg-nas-amber font-display text-xs font-extrabold transition-colors cursor-pointer"
                   >
                     <span className="relative z-10">Open Dossier</span>
@@ -310,9 +316,11 @@ export function ProjectsSection({ onRequestSimilar }: ProjectsSectionProps) {
       >
         {selected && (
           <div className="rounded-3xl overflow-hidden bg-white text-nas-ink shadow-2xl border-2 border-nas-amber/60 max-h-[90svh] flex flex-col">
-            <div className="relative aspect-[16/9] bg-nas-midnight shrink-0">
+            <div className="relative aspect-[16/9] sm:aspect-[21/9] max-h-[265px] bg-nas-midnight shrink-0">
               <img
                 src={selected.image}
+                srcSet={buildWebpSrcSet(selected.image)}
+                sizes="(max-width: 900px) 92vw, 832px"
                 alt={selected.title}
                 width={1376}
                 height={768}

@@ -1,0 +1,36 @@
+{
+  "mcpServers": {
+    "ga4": {
+      "command": "pipx",
+      "args": ["run", "analytics-mcp"],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "/ABSOLUTE/PATH/TO/nas-seo-mcp-c67122e01b54.json",
+        "GOOGLE_PROJECT_ID": "nas-seo-mcp",
+        "GA4_PROPERTY_ID": "571485166"
+      }
+    },
+    "gsc": {
+      "command": "uvx",
+      "args": ["gsc-mcp-full"],
+      "env": {
+        "GOOGLE_APPLICATION_CREDENTIALS": "/ABSOLUTE/PATH/TO/nas-seo-mcp-c67122e01b54.json"
+      }
+    },
+    "clarity": {
+      "command": "npx",
+      "args": ["-y", "@microsoft/clarity-mcp-server"],
+      "env": {
+        "CLARITY_API_TOKEN": "REPLACE_WITH_CLARITY_EXPORT_TOKEN",
+        "CLARITY_PROJECT_ID": "zyaqin5bqk"
+      }
+    },
+    "geo-optimizer": {
+      "command": "uvx",
+      "args": ["--from", "geo-optimizer-skill", "geo-mcp"]
+    },
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp"]
+    }
+  }
+}

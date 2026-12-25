@@ -2,6 +2,8 @@ export const STUDIO = {
   name: 'NAS Design & Construction',
   shortName: 'NAS',
   tagline: 'From Concepts to Concrete',
+  siteUrl: 'https://nasdesignconstruction.com',
+  privacyPolicyUrl: '/privacy-policy',
   phoneDisplay: '+91 99522 40055',
   phoneHref: 'tel:+919952240055',
   whatsappHref:
@@ -9,8 +11,18 @@ export const STUDIO = {
   primaryEmail: 'info@nasdesignconstruction.com',
   secondaryEmail: 'nasdesignconstruction@gmail.com',
   address: 'No. 144, 1st Floor, Valluvarkottam High Road, Nungambakkam, Chennai 600034',
+  plusCode: '365R+PX Chennai, Tamil Nadu, India',
+  hoursShort: 'Mon–Thu & Sat 10 AM–6 PM · Fri 10–12, 3–6 PM IST',
+  hoursDetail: 'Mon–Thu & Sat: 10:00 AM – 6:00 PM · Fri: 10:00 AM – 12:00 PM, 3:00 PM – 6:00 PM · Sun: Closed',
+  geo: {
+    latitude: 13.0594,
+    longitude: 80.2425,
+  },
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=No.+144+Valluvarkottam+High+Road+Nungambakkam+Chennai+600034',
+    'https://www.google.com/maps/place//data=!4m2!3m1!1s0x3a5267faa816e169:0x7239c1769b78d030',
+  reviewUrl: 'https://g.page/r/CTDQeJt2wTlyECE/review',
+  gbpStoreId: '15385403275721885674',
+  indexNowKey: 'a9f4c2e81b7d40369e5f1a8c3d2b7e04',
   web3formsKey: '84bf8538-280b-4568-ad6d-583961ef915c',
   socials: {
     instagram: 'https://www.instagram.com/nasdesignconstruction/',
@@ -18,6 +30,88 @@ export const STUDIO = {
     youtube: 'https://www.youtube.com/@nasdesignconstruction4130',
   },
 } as const;
+
+export const CHENNAI_SERVICE_AREAS = [
+  'Nungambakkam',
+  'Anna Nagar',
+  'Adyar',
+  'Thiruvanmiyur',
+  'Besant Nagar',
+  'ECR (East Coast Road)',
+  'OMR (Old Mahabalipuram Road)',
+  'Velachery',
+  'T. Nagar',
+  'Mylapore',
+  'Kilpauk',
+  'KK Nagar',
+  'Porur',
+] as const;
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  category: 'Pricing & BOQ' | 'Design & Climate' | 'Process & Scope' | 'Service Area';
+}
+
+export const FAQ_ITEMS: readonly FaqItem[] = [
+  {
+    id: 'faq-services',
+    category: 'Process & Scope',
+    question: 'What services does NAS Design & Construction offer in Chennai?',
+    answer:
+      'NAS Design & Construction provides six integrated services under one roof: residential architectural design, turnkey civil construction, bespoke interiors, modular kitchens, compact plot space optimization, and structure-first home renovations. Every commission is jointly supervised by Principal Architect A. Roshan Sanofar (B.Arch) and Director N. Abdul Hakeem (B.Tech Civil).',
+  },
+  {
+    id: 'faq-dual-model',
+    category: 'Process & Scope',
+    question: 'Why choose a B.Arch + B.Tech Civil studio instead of separate contractors?',
+    answer:
+      'When architecture and civil execution are split across separate teams, off-grid columns, dropped beams, and last-minute electrical clashes cause costly site rework. At NAS, architectural blueprints, R.C.C. bar-bending schedules, and concealed MEP sleeves are coordinated together before excavation, delivering single-point accountability from sketch to key handover.',
+  },
+  {
+    id: 'faq-cost-chennai',
+    category: 'Pricing & BOQ',
+    question: 'How much does turnkey house construction cost per sq.ft in Chennai?',
+    answer:
+      'Typical turnkey residential construction in Chennai spans three indicative specification brackets: Basic/Essential around ₹1,850–₹2,250 per sq.ft, Standard/Premium around ₹2,300–₹2,850 per sq.ft, and Luxury villas around ₹2,900–₹4,000+ per sq.ft. Because soil conditions, structural loads, and material brands vary sharply by plot, NAS issues a customized line-item BOQ after site feasibility.',
+  },
+  {
+    id: 'faq-boq-vs-package',
+    category: 'Pricing & BOQ',
+    question: 'What is the difference between a line-item BOQ and a per-sq.ft package?',
+    answer:
+      'A generic per-sq.ft package bundles vague allowances and frequently triggers mid-build upgrade charges for compound walls, sumps, steel tonnage, or brand switches. A line-item Bill of Quantities (BOQ) locks exact quantities and named brands—such as Fe-550D steel, M25 concrete, waterproofing chemistry, and BWP marine ply—before signing, removing hidden contractor markups.',
+  },
+  {
+    id: 'faq-west-cooling',
+    category: 'Design & Climate',
+    question: 'How does NAS reduce indoor heat on West-facing Chennai plots?',
+    answer:
+      'NAS buffers harsh afternoon West sun by placing utility zones—staircases, wardrobes, and toilets—along the Western facade, while aligning East openings to capture the Bay of Bengal sea breeze across open living halls toward North exhaust vents. Paired with high-SRI cool-roof terrace tiles and deep slab overhangs, ceiling temperatures can drop by up to 4.2°C.',
+  },
+  {
+    id: 'faq-cmda-vastu',
+    category: 'Design & Climate',
+    question: 'Do you support CMDA setback compliance, Vastu zoning, and coastal humidity specs?',
+    answer:
+      'Yes. Stage 01 feasibility checks CMDA and Greater Chennai Corporation (GCC) setback parameters, site orientation, and Vastu-aligned room zoning alongside daylight and ventilation physics. For interiors and modular kitchens exposed to Chennai humidity, NAS specifies BWP marine-grade plywood, WPC boards, heavy tandem steel runners, and multi-stage sunken-slab waterproofing.',
+  },
+  {
+    id: 'faq-areas-served',
+    category: 'Service Area',
+    question: 'Which Chennai neighborhoods does NAS Design & Construction serve?',
+    answer:
+      'From our studio at No. 144, 1st Floor, Valluvarkottam High Road, Nungambakkam (Chennai 600034), we serve residential builds, renovations, and interiors across Nungambakkam, Anna Nagar, Adyar, Thiruvanmiyur, Besant Nagar, ECR, OMR, Velachery, T. Nagar, Mylapore, Kilpauk, KK Nagar, and Porur—accounting for local coastal sand versus inland clay soil profiles.',
+  },
+  {
+    id: 'faq-timeline-start',
+    category: 'Process & Scope',
+    question: 'How long does planning take and how do we start a consultation?',
+    answer:
+      'Pre-construction design and coordination typically follows a structured 6-week roadmap: feasibility and climate audit (Week 1), spatial zoning and 3D massing (Weeks 2–3), unified GFC, RCC, and MEP lock (Weeks 4–5), and signed BOQ with milestone calendar (Week 6). To start, share your plot dimensions and locality via our consultation form, call +91 99522 40055, or message us on WhatsApp.',
+  },
+];
 
 export const HERO_STAGES = [
   {
@@ -71,6 +165,12 @@ export const STUDIO_STATS = [
   { value: 0, suffix: '', label: 'Unplanned Site Rework', sub: 'GFC drawings, RCC grids & MEP sleeves locked pre-pour' },
 ] as const;
 
+export function buildWebpSrcSet(src: string, nativeWidth = 1376): string {
+  const clean = src.startsWith('/') ? src : `/${src}`;
+  const stem = clean.replace(/\.webp$/, '');
+  return `${stem}-480w.webp 480w, ${stem}-800w.webp 800w, ${clean} ${nativeWidth}w`;
+}
+
 export interface DisciplineItem {
   id: string;
   num: string;
@@ -90,7 +190,7 @@ export const DISCIPLINES: DisciplineItem[] = [
     tag: 'ARCHITECTURE',
     title: 'Architectural Design',
     short: 'Climate-responsive residential villas and courtyard homes designed for natural daylight and clean proportion.',
-    image: 'img/svc-courtyard-villa.webp',
+    image: '/img/svc-courtyard-villa.webp',
     highlight: 'B.Arch led schematic to GFC execution drawings',
     inquiryScope: 'Architectural Design',
     deliverables: [
@@ -105,7 +205,7 @@ export const DISCIPLINES: DisciplineItem[] = [
     tag: 'TURNKEY CIVIL',
     title: 'Structural & Civil Build',
     short: 'End-to-end turnkey construction with verified bar-bending schedules, curing checks, and clear BOQ.',
-    image: 'img/rcc-structure.webp',
+    image: '/img/rcc-structure.webp',
     highlight: 'B.Tech Civil site supervision & milestone QC',
     inquiryScope: 'Turnkey Civil Construction',
     deliverables: [
@@ -120,7 +220,7 @@ export const DISCIPLINES: DisciplineItem[] = [
     tag: 'INTERIORS',
     title: 'Bespoke Interiors',
     short: 'Calm architectural interiors built with humidity-ready Chennai materials, fluted teak accents, and layered lighting.',
-    image: 'img/svc-living-evening.webp',
+    image: '/img/svc-living-evening.webp',
     highlight: 'Coastal-humidity safe BWP marine ply & WPC specs',
     inquiryScope: 'Bespoke Interiors',
     deliverables: [
@@ -135,7 +235,7 @@ export const DISCIPLINES: DisciplineItem[] = [
     tag: 'MODULAR SYSTEMS',
     title: 'Modular Kitchens',
     short: 'Ergonomic Indian wet and dry kitchens engineered with heavy tandem steel runners and moisture shields.',
-    image: 'img/modular-kitchen.webp',
+    image: '/img/modular-kitchen.webp',
     highlight: 'Zero-sag soft-close hardware & BWP carcass durability',
     inquiryScope: 'Modular Kitchen',
     deliverables: [
@@ -150,7 +250,7 @@ export const DISCIPLINES: DisciplineItem[] = [
     tag: 'SPACE PLANNING',
     title: 'Compact Plot Optimization',
     short: 'Turning 10x10 bedrooms and 1200 sq.ft urban Chennai plots into open, breezy, clutter-free living spaces.',
-    image: 'img/svc-compact-bedroom.webp',
+    image: '/img/svc-compact-bedroom.webp',
     highlight: 'Up to +12 sq.ft freed per room via CAD layout audits',
     inquiryScope: 'Architectural Design',
     deliverables: [
@@ -165,7 +265,7 @@ export const DISCIPLINES: DisciplineItem[] = [
     tag: 'RENOVATION',
     title: 'Structural Renovation',
     short: 'Revitalizing older Chennai homes starting with structural health, damp-proofing, and contemporary facade upgrades.',
-    image: 'img/svc-renovation-facade.webp',
+    image: '/img/svc-renovation-facade.webp',
     highlight: 'Structure-first diagnostics before aesthetic finishes',
     inquiryScope: 'Home Renovation',
     deliverables: [
@@ -200,7 +300,7 @@ export const PROJECTS: ProjectStudy[] = [
     title: 'Cantilevered Dusk Residence',
     location: 'Chennai Coastal Belt',
     area: '3,400 sq.ft · G+1',
-    image: 'img/hero-villa.webp',
+    image: '/img/hero-villa.webp',
     summary:
       'Deep cantilevered RCC overhangs shield expansive glazing from afternoon glare while framing warm dusk reflections over a shaded coastal water court.',
     engineering: [
@@ -218,7 +318,7 @@ export const PROJECTS: ProjectStudy[] = [
     title: 'Coastal Cool-Roof Terrace Pavilion',
     location: 'Thiruvanmiyur & ECR',
     area: '1,850 sq.ft · Roof Deck',
-    image: 'img/prj-terrace-coolroof.webp',
+    image: '/img/prj-terrace-coolroof.webp',
     summary:
       'High-SRI solar-reflective terrace tiles, multi-layer elastomeric waterproofing, and a slatted timber pergola engineered to cut Chennai top-floor heat.',
     engineering: [
@@ -236,7 +336,7 @@ export const PROJECTS: ProjectStudy[] = [
     title: 'Sculptural Concrete & Teak Atrium',
     location: 'Anna Nagar, Chennai',
     area: '2,800 sq.ft · Turnkey',
-    image: 'img/prj-atrium-staircase.webp',
+    image: '/img/prj-atrium-staircase.webp',
     summary:
       'Board-formed fair-faced concrete shear wall paired with a folded cantilevered RCC staircase clad in solid teak treads under a solar-shielded skylight.',
     engineering: [
@@ -254,7 +354,7 @@ export const PROJECTS: ProjectStudy[] = [
     title: 'Double-Height Daylight Living Hall',
     location: 'Adyar, Chennai',
     area: '2,200 sq.ft · Interiors',
-    image: 'img/interior-daylight.webp',
+    image: '/img/interior-daylight.webp',
     summary:
       'Stack-effect double-height glazing paired with honed travertine stone, fluted teak, and glare-free north illumination opening onto a tropical garden court.',
     engineering: [
@@ -314,7 +414,7 @@ export const LEADERS = [
     credential: 'B.TECH CIVIL',
     role: 'Director & Civil Engineer',
     code: 'STR // 01',
-    image: 'img/director-hakeem.webp',
+    image: '/img/director-hakeem.webp',
     width: 1100,
     height: 1408,
     bio: 'Leads structural engineering, R.C.C. column-beam precision, waterproofing chemistry, bar-bending verification, and transparent milestone execution on every turnkey Chennai site.',
@@ -325,7 +425,7 @@ export const LEADERS = [
     credential: 'B.ARCH',
     role: 'Principal Architect',
     code: 'ARC // 02',
-    image: 'img/director-sanofar.webp',
+    image: '/img/director-sanofar.webp',
     width: 912,
     height: 1156,
     bio: 'Directs architectural space planning, tropical daylighting, cross-ventilation orientation, timeless facade proportion, and coastal-durable interior material curation.',

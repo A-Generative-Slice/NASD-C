@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ArrowUpRight, MoveHorizontal, Pause, Play } from 'lucide-react';
-import { HERO_STAGES, STUDIO, TICKER_ITEMS } from '../../data/nas';
+import { buildWebpSrcSet, HERO_STAGES, STUDIO, TICKER_ITEMS } from '../../data/nas';
 import { scrollToTarget } from '../../hooks/useLenis';
 import { useMagneticButton } from '../../hooks/useMotionPrimitives';
 
@@ -16,8 +16,8 @@ function pickHeroVideoSrc(): string | null {
   if (conn?.saveData) return null;
   const isSmallScreen = window.matchMedia('(max-width: 767px)').matches;
   return isSmallScreen
-    ? 'video/hero-architectural-reel-mobile.mp4'
-    : 'video/hero-architectural-reel.mp4';
+    ? '/video/hero-architectural-reel-mobile.mp4'
+    : '/video/hero-architectural-reel.mp4';
 }
 
 export function HeroSection() {
@@ -39,8 +39,10 @@ export function HeroSection() {
   const [stageIdx, setStageIdx] = useState(0);
   const [mobileScrubPct, setMobileScrubPct] = useState(0);
   const [heroInView, setHeroInView] = useState(true);
-  const [videoSrc] = useState<string | null>(pickHeroVideoSrc);
-  const [videoPlaying, setVideoPlaying] = useState(true);
+  // Defer video source selection until post-hydration client mount so SSR HTML
+  // never mismatches mobile/desktop sources and the LCP hero image loads uncontested.
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const [tickerPaused, setTickerPaused] = useState(false);
 
   useMagneticButton(primaryCtaRef, 5);
@@ -114,22 +116,36 @@ export function HeroSection() {
     prefersReducedRef.current = prefersReduced;
 
     if (prefersReduced) {
-      if (videoRef.current) videoRef.current.pause();
+      setVideoSrc(null);
       setVideoPlaying(false);
       applyStageVisuals(0, true);
       return;
     }
 
-    if (videoRef.current && videoSrc) {
-      videoRef.current.play().catch(() => {
-        setVideoPlaying(false);
-      });
-    } else if (!videoSrc) {
-      setVideoPlaying(false);
+    const chosenSrc = pickHeroVideoSrc();
+    let idleId = 0;
+    let delayTimer = 0;
+    const attachVideo = () => {
+      if (chosenSrc) setVideoSrc(chosenSrc);
+    };
+    // Let the hero LCP WebP paint cleanly before fetching background MP4 bytes
+    const win = window as Window & {
+      requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof win.requestIdleCallback === 'function') {
+      idleId = win.requestIdleCallback(attachVideo, { timeout: 600 });
+    } else {
+      delayTimer = window.setTimeout(attachVideo, 250);
     }
 
     const el = wrapperRef.current;
-    if (!el) return;
+    if (!el) {
+      return () => {
+        if (idleId && typeof win.cancelIdleCallback === 'function') win.cancelIdleCallback(idleId);
+        if (delayTimer) window.clearTimeout(delayTimer);
+      };
+    }
 
     const io = new IntersectionObserver(
       (entries) => {
@@ -164,10 +180,22 @@ export function HeroSection() {
     });
 
     return () => {
+      if (idleId && typeof win.cancelIdleCallback === 'function') win.cancelIdleCallback(idleId);
+      if (delayTimer) window.clearTimeout(delayTimer);
       io.disconnect();
       mm.revert();
     };
-  }, [applyStageVisuals, syncVideoPlayback, videoSrc]);
+  }, [applyStageVisuals, syncVideoPlayback]);
+
+  useEffect(() => {
+    if (!videoSrc || prefersReducedRef.current || userPausedVideoRef.current) return;
+    if (heroInViewRef.current && progressRef.current < 0.42 && videoRef.current) {
+      videoRef.current
+        .play()
+        .then(() => setVideoPlaying(true))
+        .catch(() => setVideoPlaying(false));
+    }
+  }, [videoSrc]);
 
   const toggleVideo = () => {
     const v = videoRef.current;
@@ -213,7 +241,9 @@ export function HeroSection() {
         {/* Layer 1 (Base LCP + Live Architectural Motion Video) */}
         <div className="absolute inset-0 z-0">
           <img
-            src="img/hero-villa.webp"
+            src="/img/hero-villa.webp"
+            srcSet={buildWebpSrcSet('/img/hero-villa.webp')}
+            sizes="100vw"
             alt="Contemporary Chennai coastal luxury villa designed and engineered by NAS Design & Construction"
             width={1376}
             height={768}
@@ -230,7 +260,7 @@ export function HeroSection() {
               preload="metadata"
               width={1280}
               height={720}
-              poster="img/hero-villa.webp"
+              poster="/img/hero-villa.webp"
               aria-hidden="true"
               className="absolute inset-0 w-full h-full object-cover object-center"
             >
@@ -246,11 +276,12 @@ export function HeroSection() {
           style={{ clipPath: 'inset(0 100% 0 0)' }}
         >
           <img
-            src="img/rcc-structure.webp"
+            src="/img/rcc-structure.webp"
+            srcSet={buildWebpSrcSet('/img/rcc-structure.webp')}
+            sizes="100vw"
             alt="Precision cantilevered RCC concrete structure engineered by NAS Design & Construction"
             width={1376}
             height={768}
-            loading="lazy"
             fetchPriority="low"
             className="w-full h-full object-cover object-center"
           />
@@ -263,11 +294,12 @@ export function HeroSection() {
           style={{ clipPath: 'inset(100% 0 0 0)' }}
         >
           <img
-            src="img/interior-daylight.webp"
+            src="/img/interior-daylight.webp"
+            srcSet={buildWebpSrcSet('/img/interior-daylight.webp')}
+            sizes="100vw"
             alt="Double-height naturally ventilated Adyar Chennai living hall opening onto a tropical garden by NAS Design & Construction"
             width={1376}
             height={768}
-            loading="lazy"
             fetchPriority="low"
             className="w-full h-full object-cover object-center"
           />
@@ -316,39 +348,52 @@ export function HeroSection() {
       <div className="hidden md:block absolute top-24 right-8 w-7 h-7 border-t-2 border-r-2 border-nas-amber/75 z-10 pointer-events-none" />
 
       {/* Main Hero Editorial Stage (fits comfortably inside 100svh) */}
-      <div className="nas-hero-stage relative z-10 flex-1 flex items-center pt-26 sm:pt-28 pb-8 sm:pb-12 px-4 sm:px-8">
-        <div className="mx-auto max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-end">
+      <div className="nas-hero-stage relative z-10 flex-1 flex items-center pt-22 sm:pt-28 pb-6 sm:pb-12 px-4 sm:px-8">
+        <div className="mx-auto max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10 items-end">
           <div className="lg:col-span-8">
+            {/* Permanent keyword-anchored semantic H1 so SEO/GEO/AEO see a stable primary heading */}
+            <h1 className="nas-hero-title font-display text-[2.35rem] sm:text-6xl lg:text-[4.5rem] font-extrabold tracking-[-0.03em] leading-[1.02] text-white">
+              From Concepts To{' '}
+              <span className="font-serif italic font-normal text-nas-amber tracking-normal">
+                Concrete.
+              </span>
+              <span className="block mt-2.5 sm:mt-3 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.18em] text-nas-amber/95 leading-relaxed">
+                Architecture &amp; Turnkey Civil Construction · Nungambakkam, Chennai
+              </span>
+            </h1>
+
             <div
               key={`stage-copy-${stageIdx}`}
-              className="nas-stage-enter"
+              className="nas-stage-enter mt-4 sm:mt-6"
             >
-              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-nas-midnight/75 border border-nas-amber/45 backdrop-blur-md mb-5 sm:mb-6 shadow-lg">
-                <span className="w-2 h-2 rounded-full bg-nas-amber" />
-                <span className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-nas-amber">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-nas-midnight/75 border border-nas-amber/45 backdrop-blur-md shadow-lg">
+                <span className="w-2 h-2 rounded-full bg-nas-amber shrink-0" />
+                <span className="font-mono text-[9.5px] sm:text-[11px] font-bold uppercase tracking-[0.11em] sm:tracking-[0.18em] text-nas-amber whitespace-nowrap">
                   {activeStage.kicker}
                 </span>
               </div>
 
-              <h1 className="nas-hero-title font-display text-4xl sm:text-6xl lg:text-[4.6rem] font-extrabold tracking-[-0.03em] leading-[1.01] text-white">
-                {activeStage.headline}{' '}
-                <span className="font-serif italic font-normal text-nas-amber tracking-normal">
-                  {activeStage.serifWord}
-                </span>
-                {activeStage.tail ? ` ${activeStage.tail}` : ''}
-              </h1>
+              {stageIdx > 0 && (
+                <p className="mt-3 font-display text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+                  {activeStage.headline}{' '}
+                  <span className="font-serif italic font-normal text-nas-amber tracking-normal">
+                    {activeStage.serifWord}
+                  </span>
+                  {activeStage.tail ? ` ${activeStage.tail}` : ''}
+                </p>
+              )}
 
-              <p className="mt-5 sm:mt-6 text-base sm:text-lg lg:text-xl text-slate-200 max-w-2xl leading-relaxed font-normal">
+              <p className="mt-3 sm:mt-4 text-sm sm:text-lg lg:text-xl text-slate-200 max-w-2xl leading-relaxed font-normal">
                 {activeStage.sub}
               </p>
             </div>
 
             {/* Primary CTAs */}
-            <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3.5">
+            <div className="mt-5 sm:mt-8 flex flex-wrap items-center gap-3">
               <a
                 ref={primaryCtaRef}
                 href="#contact"
-                className="nas-cta-sheen inline-flex items-center gap-2.5 bg-nas-amber hover:bg-nas-amber-hover text-nas-navy px-7 py-3.5 rounded-full font-display text-sm sm:text-base font-extrabold tracking-tight shadow-[0_14px_34px_rgba(253,165,2,0.34)] transition-colors"
+                className="nas-cta-sheen inline-flex items-center gap-2.5 bg-nas-amber hover:bg-nas-amber-hover text-nas-navy px-6 sm:px-7 py-3 sm:py-3.5 rounded-full font-display text-sm sm:text-base font-extrabold tracking-tight shadow-[0_14px_34px_rgba(253,165,2,0.34)] transition-colors"
               >
                 <span className="relative z-10">Book Studio Feasibility Review</span>
                 <ArrowUpRight className="relative z-10 w-4 h-4" aria-hidden="true" />
@@ -356,14 +401,14 @@ export function HeroSection() {
 
               <a
                 href="#work"
-                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/18 text-white border border-white/30 hover:border-nas-amber px-6 py-3.5 rounded-full font-display text-sm sm:text-base font-bold backdrop-blur-md transition-all"
+                className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/18 text-white border border-white/30 hover:border-nas-amber px-5 sm:px-6 py-3 sm:py-3.5 rounded-full font-display text-sm sm:text-base font-bold backdrop-blur-md transition-all"
               >
                 <span>Explore Architecture</span>
               </a>
             </div>
 
             {/* Mobile-Native Interactive X-Ray Scrub Slider (visible below md where desktop pin is disabled) */}
-            <div className="mt-6 md:hidden rounded-2xl bg-nas-midnight/70 border border-white/18 backdrop-blur-md p-3.5">
+            <div className="mt-4 md:hidden rounded-2xl bg-nas-midnight/70 border border-white/18 backdrop-blur-md p-3">
               <div className="flex items-center justify-between gap-2 mb-2">
                 <label
                   htmlFor="mobile-xray-scrubber"
@@ -389,7 +434,7 @@ export function HeroSection() {
             </div>
 
             {/* Interactive 3-Stage Switcher + Video Playback Control */}
-            <div className="mt-5 md:mt-8 flex flex-wrap items-center gap-2">
+            <div className="mt-4 md:mt-8 flex flex-wrap items-center gap-2">
               {[
                 { idx: 0, label: '01 Motion Reel' },
                 { idx: 1, label: '02 RCC X-Ray' },
@@ -443,8 +488,8 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Floating Architectural Glass Telemetry Cards */}
-          <div className="lg:col-span-4 flex flex-row lg:flex-col gap-3 sm:gap-4 justify-start lg:items-end">
+          {/* Right Floating Architectural Glass Telemetry Cards (tablet/desktop so mobile stays crisp above the fold) */}
+          <div className="hidden sm:flex lg:col-span-4 flex-row lg:flex-col gap-3 sm:gap-4 justify-start lg:items-end">
             <div className="flex-1 lg:flex-none lg:w-64 rounded-2xl bg-nas-midnight/65 border border-white/18 backdrop-blur-md p-4 sm:p-5 shadow-xl">
               <div
                 key={`badge-${stageIdx}`}

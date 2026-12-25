@@ -1,0 +1,3 @@
+# Canonicalize duplicate privacy policy paths on Cloudflare Pages
+/privacy-policy.html  /privacy-policy  301
+/privacy-policy/      /privacy-policy  301

@@ -1,6 +1,7 @@
 import { type CSSProperties, type PointerEvent, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Pause, Play } from 'lucide-react';
-import { DISCIPLINES, type InquiryDraft } from '../../data/nas';
+import { buildWebpSrcSet, DISCIPLINES, type InquiryDraft } from '../../data/nas';
+import { trackEvent } from '../../lib/analytics';
 import {
   useArchitecturalReveal,
   useHorizontalSnapSync,
@@ -67,6 +68,8 @@ export function ServicesArcSection({ onDiscussDiscipline }: ServicesArcSectionPr
 
   const selectCard = (idx: number, scrollMobile = false) => {
     setActiveIndex(idx);
+    const chosen = DISCIPLINES[idx];
+    if (chosen) trackEvent('discipline_select', { id: chosen.id, title: chosen.title });
     if (scrollMobile && scrollerRef.current && window.innerWidth < 1280) {
       const card = scrollerRef.current.children[idx] as HTMLElement | undefined;
       card?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -213,7 +216,7 @@ export function ServicesArcSection({ onDiscussDiscipline }: ServicesArcSectionPr
                     '--arc-rot': `${rotDeg}deg`,
                   } as CSSProperties
                 }
-                className={`nas-arc-card snap-center xl:snap-start group relative shrink-0 w-[256px] sm:w-[270px] xl:w-auto h-[325px] sm:h-[345px] rounded-2xl overflow-hidden text-left border-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-nas-amber ${
+                className={`nas-arc-card snap-start group relative shrink-0 w-[256px] sm:w-[270px] xl:w-auto h-[325px] sm:h-[345px] rounded-2xl overflow-hidden text-left border-2 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-nas-amber ${
                   isSelected
                     ? 'border-nas-amber shadow-[0_22px_50px_rgba(0,44,98,0.28)] z-10'
                     : 'border-slate-200 hover:border-nas-navy/40 shadow-md opacity-92 hover:opacity-100'
@@ -221,6 +224,8 @@ export function ServicesArcSection({ onDiscussDiscipline }: ServicesArcSectionPr
               >
                 <img
                   src={item.image}
+                  srcSet={buildWebpSrcSet(item.image)}
+                  sizes="(max-width: 1279px) 270px, 220px"
                   alt={item.title}
                   width={1376}
                   height={768}

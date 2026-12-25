@@ -9,6 +9,12 @@ import {
   type InquiryDraft,
 } from '../../data/nas';
 import { lockScroll, scrollToTarget, unlockScroll } from '../../hooks/useLenis';
+import {
+  persistRefKeyword,
+  readPersistedRefKeyword,
+  setAttributionTag,
+  trackEvent,
+} from '../../lib/analytics';
 import { useArchitecturalReveal, useMagneticButton } from '../../hooks/useMotionPrimitives';
 
 interface ContactSectionProps {
@@ -37,8 +43,11 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const rawRef = (params.get('ref') || params.get('kw') || params.get('campaign') || '').trim().toUpperCase();
+    const urlRef = (params.get('ref') || params.get('kw') || params.get('campaign') || '').trim().toUpperCase();
+    const rawRef = urlRef || readPersistedRefKeyword();
     if (!rawRef) return;
+
+    if (urlRef) persistRefKeyword(urlRef);
 
     const matched: ConsultationRefPreset =
       CONSULTATION_REF_PRESETS[rawRef] || {
@@ -51,8 +60,20 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
     setActiveRef(matched);
     setActiveCtaDraft(null);
     setSelectedInterest(matched.scope);
-    setMessageText(matched.promptHint);
-    lastAutoFilledRef.current = matched.promptHint;
+    setMessageText((prev) => {
+      if (!prev.trim() || prev === lastAutoFilledRef.current) {
+        lastAutoFilledRef.current = matched.promptHint;
+        return matched.promptHint;
+      }
+      return prev;
+    });
+    setAttributionTag('ref_keyword', matched.keyword);
+    setAttributionTag('inquiry_scope', matched.scope);
+
+    // Only fire landing event & auto-scroll when arriving fresh with a URL query param
+    if (!urlRef) return;
+
+    trackEvent('ref_keyword_landed', { keyword: matched.keyword, scope: matched.scope });
 
     // Smoothly bring the consultation form into view after ScrollTrigger settles
     const timer = window.setTimeout(() => {
@@ -113,13 +134,20 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
     setErrorMsg('');
     setSubmitting(true);
     const formEl = e.currentTarget;
+    trackEvent('lead_form_submit_start', {
+      scope: selectedInterest,
+      ref_keyword: activeRef?.keyword || 'direct',
+    });
 
     try {
       const formData = new FormData(formEl);
       const nameVal = String(formData.get('Name') || '');
       const phoneVal = String(formData.get('Phone') || '');
       const msgVal = String(formData.get('Message') || '');
+      const refCode = activeRef?.keyword || readPersistedRefKeyword() || 'direct';
       formData.set('Inquiry Type', selectedInterest);
+      formData.set('ref_keyword', refCode);
+      setAttributionTag('inquiry_scope', selectedInterest);
       const leadSource = activeRef
         ? `Auto-DM / Reel Keyword: ${activeRef.keyword} (${activeRef.title})`
         : activeCtaDraft
@@ -143,6 +171,10 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
       const data = await res.json();
 
       if (res.ok && data.success) {
+        trackEvent('lead_form_submit_success', {
+          scope: selectedInterest,
+          ref_keyword: activeRef?.keyword || 'direct',
+        });
         setLastWhatsappUrl(buildWhatsappHref(nameVal, phoneVal, selectedInterest, msgVal));
         formEl.reset();
         setMessageText('');
@@ -150,9 +182,11 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
         setActiveCtaDraft(null);
         setModalOpen(true);
       } else {
+        trackEvent('lead_form_submit_error', { reason: 'api_error' });
         setErrorMsg('Could not send right now. Please try again or message us directly on WhatsApp.');
       }
     } catch {
+      trackEvent('lead_form_submit_error', { reason: 'network_error' });
       setErrorMsg('Network issue while sending inquiry. Please message us directly on WhatsApp.');
     } finally {
       setSubmitting(false);
@@ -173,7 +207,7 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
           <div className="lg:col-span-5">
             <div data-reveal="heading">
               <p className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-nas-amber mb-4">
-                07 // Get In Touch
+                08 // Get In Touch
               </p>
               <h2 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-[-0.03em] leading-[1.04]">
                 Begin your{' '}
@@ -219,6 +253,7 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
                   </div>
                   <a
                     href={STUDIO.phoneHref}
+                    onClick={() => trackEvent('phone_click', { placement: 'contact_card' })}
                     className="font-display text-lg font-bold text-white hover:text-nas-amber transition-colors block mt-0.5"
                   >
                     {STUDIO.phoneDisplay}
@@ -234,6 +269,7 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
                   </div>
                   <a
                     href={`mailto:${STUDIO.primaryEmail}`}
+                    onClick={() => trackEvent('email_click', { placement: 'contact_card' })}
                     className="text-sm sm:text-base font-medium text-white hover:text-nas-amber transition-colors block break-all mt-0.5"
                   >
                     {STUDIO.primaryEmail}
@@ -250,9 +286,9 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
 
             <div data-reveal="up" className="mt-7 flex flex-col gap-5">
               <div className="rounded-2xl bg-white/[0.04] border border-white/12 p-4 space-y-2.5 text-xs text-slate-300">
-                <div className="flex items-center gap-2.5">
-                  <Clock className="w-4 h-4 text-nas-amber shrink-0" aria-hidden="true" />
-                  <span>Studio Desk Hours: Mon–Sat, 10:00 AM – 7:00 PM IST</span>
+                <div className="flex items-start gap-2.5">
+                  <Clock className="w-4 h-4 text-nas-amber shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>Studio Hours: {STUDIO.hoursDetail} (IST)</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-nas-amber shrink-0" aria-hidden="true" />
@@ -265,6 +301,7 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
                 href={STUDIO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('whatsapp_click', { placement: 'contact_cta' })}
                 className="nas-cta-sheen inline-flex items-center justify-center gap-2.5 w-full sm:w-auto bg-nas-amber hover:bg-nas-amber-hover text-nas-navy px-7 py-3.5 rounded-full font-display text-sm font-extrabold uppercase tracking-wider shadow-[0_12px_28px_rgba(253,165,2,0.28)] transition-colors"
               >
                 <MessageCircle className="relative z-10 w-4 h-4" aria-hidden="true" />
@@ -328,6 +365,7 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
                 value="New Consultation Inquiry | NAS Design & Construction"
               />
               <input type="hidden" name="from_name" value="NAS Design & Construction Website" />
+              <input type="hidden" name="ref_keyword" value={activeRef?.keyword || 'direct'} />
               <input
                 type="checkbox"
                 name="botcheck"
@@ -482,7 +520,15 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-400 leading-relaxed">
-                  Privacy note: Your contact details are used solely by NAS Design &amp; Construction to respond to your project inquiry and are never sold or shared with third-party lead aggregators.
+                  Privacy note: By submitting, you agree to our{' '}
+                  <a
+                    href={STUDIO.privacyPolicyUrl}
+                    onClick={() => trackEvent('privacy_policy_click', { placement: 'contact_form' })}
+                    className="text-nas-amber underline underline-offset-2 hover:text-white transition-colors"
+                  >
+                    Privacy Policy
+                  </a>{' '}
+                  (DPDP Act 2023). Your contact details are used solely by NAS Design &amp; Construction to respond to your project inquiry and are never sold or shared with third-party lead aggregators.
                 </p>
               </div>
             </form>
@@ -521,6 +567,7 @@ export function ContactSection({ externalDraft }: ContactSectionProps) {
               href={lastWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => trackEvent('whatsapp_click', { placement: 'success_modal' })}
               className="w-full inline-flex items-center justify-center gap-2 bg-nas-amber hover:bg-nas-amber-hover text-nas-navy py-3.5 px-6 rounded-full font-display text-sm font-extrabold uppercase tracking-wider transition-all shadow-md"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />

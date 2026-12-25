@@ -13,6 +13,7 @@ import { SpatialAuditSection } from './components/sections/SpatialAuditSection';
 import { ProjectsSection } from './components/sections/ProjectsSection';
 import { ProcessSection } from './components/sections/ProcessSection';
 import { LeadershipSection } from './components/sections/LeadershipSection';
+import { FaqSection } from './components/sections/FaqSection';
 import { ContactSection } from './components/sections/ContactSection';
 
 type MobileTabId = 'home' | 'disciplines' | 'work' | 'contact';
@@ -70,6 +71,7 @@ export function App() {
         <ProjectsSection onRequestSimilar={handleSelectInquiry} />
         <ProcessSection onStartProcess={handleSelectInquiry} />
         <LeadershipSection />
+        <FaqSection />
         <ContactSection externalDraft={inquiryDraft} />
       </main>
       <SiteFooter />

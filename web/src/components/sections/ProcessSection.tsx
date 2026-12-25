@@ -1,6 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { PROCESS_STEPS, type InquiryDraft } from '../../data/nas';
+import { trackEvent } from '../../lib/analytics';
 import {
   useArchitecturalReveal,
   useHorizontalSnapSync,
@@ -29,6 +30,8 @@ export function ProcessSection({ onStartProcess }: ProcessSectionProps) {
 
   const selectStep = (idx: number, scrollMobile = false) => {
     setActiveStep(idx);
+    const chosen = PROCESS_STEPS[idx];
+    if (chosen) trackEvent('stage_select', { step: chosen.step, phase: chosen.phase });
     if (scrollMobile && scrollerRef.current && window.innerWidth < 1280) {
       const card = scrollerRef.current.children[idx] as HTMLElement | undefined;
       card?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
@@ -104,7 +107,7 @@ export function ProcessSection({ onStartProcess }: ProcessSectionProps) {
                 data-reveal-item
                 aria-pressed={isSelected}
                 onClick={() => selectStep(idx, true)}
-                className={`snap-center xl:snap-start shrink-0 w-[274px] sm:w-[295px] xl:w-auto rounded-2xl p-5 sm:p-6 text-left border-2 transition-[background-color,border-color,box-shadow,transform] duration-300 flex flex-col justify-between gap-5 cursor-pointer ${
+                className={`snap-start shrink-0 w-[274px] sm:w-[295px] xl:w-auto rounded-2xl p-5 sm:p-6 text-left border-2 transition-[background-color,border-color,box-shadow,transform] duration-300 flex flex-col justify-between gap-5 cursor-pointer ${
                   isSelected
                     ? 'bg-nas-navy text-white border-nas-amber shadow-[0_18px_40px_rgba(0,44,98,0.22)] xl:-translate-y-1.5'
                     : 'bg-white text-nas-ink border-slate-200 hover:border-nas-navy/40 shadow-sm'

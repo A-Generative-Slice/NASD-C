@@ -14,6 +14,9 @@ const ROOT_STATIC_FILES = new Set([
   '/site.webmanifest',
   '/robots.txt',
   '/sitemap.xml',
+  '/llms.txt',
+  '/llms-full.txt',
+  '/a9f4c2e81b7d40369e5f1a8c3d2b7e04.txt',
 ]);
 
 const MIME_TYPES: Record<string, string> = {
@@ -90,14 +93,33 @@ function serveRepoRootAssets(): Plugin {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [react(), tailwindcss(), serveRepoRootAssets()],
   publicDir: false,
-  base: './',
+  base: '/',
   build: {
     outDir: 'dist',
     assetsDir: 'dist-assets',
     sourcemap: false,
     target: 'es2020',
+    rollupOptions: isSsrBuild
+      ? undefined
+      : {
+          output: {
+            manualChunks(id) {
+              if (!id.includes('node_modules')) return undefined;
+              if (id.includes('/react/') || id.includes('/react-dom/') || id.includes('/scheduler/')) {
+                return 'react-vendor';
+              }
+              if (id.includes('/gsap/') || id.includes('/lenis/')) {
+                return 'motion-vendor';
+              }
+              if (id.includes('/lucide-react/')) {
+                return 'icons-vendor';
+              }
+              return undefined;
+            },
+          },
+        },
   },
-});
+}));

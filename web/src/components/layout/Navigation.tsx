@@ -12,6 +12,7 @@ const NAV_LINKS = [
   { id: 'work', label: 'Work' },
   { id: 'process', label: 'Process' },
   { id: 'leadership', label: 'Leadership' },
+  { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
@@ -161,7 +162,7 @@ export function Navigation({ activeId, scrolled, navHidden, scrollProgress }: Na
           >
             <img
               id="nas-nav-logo"
-              src="assets/nas-logo-mark.png"
+              src="/assets/nas-logo-mark.webp"
               alt="NAS Design & Construction"
               width={40}
               height={40}
@@ -278,10 +279,11 @@ export function Navigation({ activeId, scrolled, navHidden, scrollProgress }: Na
       >
         <div className="sticky top-0 z-10 flex items-center justify-between border-b border-white/12 pb-5 bg-nas-midnight/90 backdrop-blur-md">
           <img
-            src="assets/nas-logo-dark-badge.png"
+            src="/assets/nas-logo-dark-badge.webp"
             alt="NAS Design & Construction"
-            width={520}
-            height={488}
+            width={180}
+            height={169}
+            loading="lazy"
             className="h-12 w-auto rounded-lg"
           />
           <button

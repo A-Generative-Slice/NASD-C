@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { LEADERS } from '../../data/nas';
+import { buildWebpSrcSet, LEADERS } from '../../data/nas';
 import { useArchitecturalReveal } from '../../hooks/useMotionPrimitives';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -94,6 +94,8 @@ export function LeadershipSection() {
                     portraitRefs.current[idx] = img;
                   }}
                   src={leader.image}
+                  srcSet={buildWebpSrcSet(leader.image, leader.width)}
+                  sizes="(max-width: 639px) 92vw, (max-width: 1023px) 40vw, 260px"
                   alt={`${leader.name}, ${leader.role} at NAS Design & Construction`}
                   width={leader.width}
                   height={leader.height}

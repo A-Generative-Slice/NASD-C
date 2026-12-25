@@ -1,4 +1,11 @@
 .DS_Store
 web/node_modules/
 web/dist/
+web/dist-ssr/
 *.log
+.env
+.env.*
+*.key
+*.pem
+nas-seo-mcp-*.json
+mcp_config.json

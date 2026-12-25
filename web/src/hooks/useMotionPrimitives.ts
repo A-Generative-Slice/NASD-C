@@ -172,29 +172,20 @@ export function useHorizontalSnapSync(
     );
     if (children.length === 0) return;
 
-    // 1. Scrollability edge fallback classes when CSS scroll-driven animations are unsupported
-    let edgeObserver: IntersectionObserver | null = null;
-    const supportsScrollTimeline =
-      typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline', 'scroll()');
-
-    if (!supportsScrollTimeline && children.length >= 2) {
-      const first = children[0];
-      const last = children[children.length - 1];
-      edgeObserver = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.target === first) {
-              scroller.classList.toggle('more-start', entry.intersectionRatio < 0.98);
-            } else if (entry.target === last) {
-              scroller.classList.toggle('more-end', entry.intersectionRatio < 0.98);
-            }
-          }
-        },
-        { root: scroller, threshold: 0.98, rootMargin: '1px' }
+    // 1. Deterministic JS scrollability edge classes so Card 01 is never faded at scrollLeft === 0
+    const syncEdges = () => {
+      if (window.innerWidth > maxBreakpointPx || scroller.scrollWidth <= scroller.clientWidth + 4) {
+        scroller.classList.remove('more-start', 'more-end');
+        return;
+      }
+      scroller.classList.toggle('more-start', scroller.scrollLeft > 8);
+      scroller.classList.toggle(
+        'more-end',
+        scroller.scrollLeft + scroller.clientWidth < scroller.scrollWidth - 8
       );
-      edgeObserver.observe(first);
-      edgeObserver.observe(last);
-    }
+    };
+    syncEdges();
+    window.addEventListener('resize', syncEdges, { passive: true });
 
     // 2. Sync active card index when horizontally swiping on mobile/tablet
     let isScrolling = false;
@@ -220,6 +211,7 @@ export function useHorizontalSnapSync(
     };
 
     const onScroll = () => {
+      syncEdges();
       if (window.innerWidth > maxBreakpointPx) return;
       isScrolling = true;
       window.clearTimeout(scrollEndTimer);
@@ -234,8 +226,8 @@ export function useHorizontalSnapSync(
     scroller.addEventListener('scroll', onScroll, { passive: true });
     return () => {
       window.clearTimeout(scrollEndTimer);
+      window.removeEventListener('resize', syncEdges);
       scroller.removeEventListener('scroll', onScroll);
-      edgeObserver?.disconnect();
     };
   }, [scrollerRef, itemCount, onSyncIndex, maxBreakpointPx]);
 }

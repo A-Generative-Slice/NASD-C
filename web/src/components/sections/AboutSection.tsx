@@ -101,7 +101,7 @@ export function AboutSection() {
             className="inline-flex items-center gap-3.5 bg-white border border-nas-navy/12 rounded-2xl px-4 py-3 shadow-sm self-start md:self-auto"
           >
             <img
-              src="assets/nas-logo-mark.png"
+              src="/assets/nas-logo-mark.webp"
               alt="NAS Seal"
               width={40}
               height={40}
